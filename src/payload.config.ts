@@ -20,6 +20,20 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    dashboard: {
+      defaultLayout: [
+        { widgetSlug: 'recently-updated', width: 'full' },
+        { widgetSlug: 'collections', width: 'full' },
+      ],
+      widgets: [
+        {
+          slug: 'recently-updated',
+          label: 'Recently updated',
+          Component: '/components/admin/RecentlyUpdated',
+          minWidth: 'full',
+        },
+      ],
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
