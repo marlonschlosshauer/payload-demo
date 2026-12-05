@@ -69,6 +69,11 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    linkExternal: LinkExternal;
+    linkInternal: LinkInternal;
+    page: Page;
+    moduleTeaser: ModuleTeaser;
+    moduleCTA: ModuleCTA;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +83,11 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    linkExternal: LinkExternalSelect<false> | LinkExternalSelect<true>;
+    linkInternal: LinkInternalSelect<false> | LinkInternalSelect<true>;
+    page: PageSelect<false> | PageSelect<true>;
+    moduleTeaser: ModuleTeaserSelect<false> | ModuleTeaserSelect<true>;
+    moduleCTA: ModuleCTASelect<false> | ModuleCTASelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +97,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    navigation: Navigation;
+    footer: Footer;
+  };
+  globalsSelect: {
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -123,6 +139,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  internalName?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -149,7 +166,10 @@ export interface User {
  */
 export interface Media {
   id: number;
+  internalName?: string | null;
   alt: string;
+  copyright?: string | null;
+  expiration?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -163,6 +183,129 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkExternal".
+ */
+export interface LinkExternal {
+  id: number;
+  internalName?: string | null;
+  label: string;
+  href: string;
+  inNewTab?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkInternal".
+ */
+export interface LinkInternal {
+  id: number;
+  internalName?: string | null;
+  label: string;
+  page: number | Page;
+  inNewTab?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page".
+ */
+export interface Page {
+  id: number;
+  internalName?: string | null;
+  slug: string;
+  content?:
+    | {
+        modules?:
+          | (
+              | {
+                  relationTo: 'moduleTeaser';
+                  value: number | ModuleTeaser;
+                }
+              | {
+                  relationTo: 'moduleCTA';
+                  value: number | ModuleCTA;
+                }
+            )[]
+          | null;
+        brand?: ('default' | 'wine' | 'nature' | 'city' | 'enjoy') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'pageLanding';
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoIndex?: boolean | null;
+  seoFollow?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduleTeaser".
+ */
+export interface ModuleTeaser {
+  id: number;
+  internalName?: string | null;
+  headline: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  media: number | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduleCTA".
+ */
+export interface ModuleCTA {
+  id: number;
+  internalName?: string | null;
+  headline: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  cta:
+    | {
+        relationTo: 'linkInternal';
+        value: number | LinkInternal;
+      }
+    | {
+        relationTo: 'linkExternal';
+        value: number | LinkExternal;
+      };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -195,6 +338,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'linkExternal';
+        value: number | LinkExternal;
+      } | null)
+    | ({
+        relationTo: 'linkInternal';
+        value: number | LinkInternal;
+      } | null)
+    | ({
+        relationTo: 'page';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'moduleTeaser';
+        value: number | ModuleTeaser;
+      } | null)
+    | ({
+        relationTo: 'moduleCTA';
+        value: number | ModuleCTA;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -243,6 +406,7 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  internalName?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -266,7 +430,10 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  internalName?: T;
   alt?: T;
+  copyright?: T;
+  expiration?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -280,6 +447,80 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkExternal_select".
+ */
+export interface LinkExternalSelect<T extends boolean = true> {
+  internalName?: T;
+  label?: T;
+  href?: T;
+  inNewTab?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "linkInternal_select".
+ */
+export interface LinkInternalSelect<T extends boolean = true> {
+  internalName?: T;
+  label?: T;
+  page?: T;
+  inNewTab?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page_select".
+ */
+export interface PageSelect<T extends boolean = true> {
+  internalName?: T;
+  slug?: T;
+  content?:
+    | T
+    | {
+        pageLanding?:
+          | T
+          | {
+              modules?: T;
+              brand?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  seoIndex?: T;
+  seoFollow?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduleTeaser_select".
+ */
+export interface ModuleTeaserSelect<T extends boolean = true> {
+  internalName?: T;
+  headline?: T;
+  description?: T;
+  media?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "moduleCTA_select".
+ */
+export interface ModuleCTASelect<T extends boolean = true> {
+  internalName?: T;
+  headline?: T;
+  description?: T;
+  cta?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -320,6 +561,88 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  home?:
+    | ({
+        relationTo: 'linkInternal';
+        value: number | LinkInternal;
+      } | null)
+    | ({
+        relationTo: 'linkExternal';
+        value: number | LinkExternal;
+      } | null);
+  items?:
+    | (
+        | {
+            relationTo: 'linkInternal';
+            value: number | LinkInternal;
+          }
+        | {
+            relationTo: 'linkExternal';
+            value: number | LinkExternal;
+          }
+      )[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  home?:
+    | ({
+        relationTo: 'linkInternal';
+        value: number | LinkInternal;
+      } | null)
+    | ({
+        relationTo: 'linkExternal';
+        value: number | LinkExternal;
+      } | null);
+  items?:
+    | (
+        | {
+            relationTo: 'linkInternal';
+            value: number | LinkInternal;
+          }
+        | {
+            relationTo: 'linkExternal';
+            value: number | LinkExternal;
+          }
+      )[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  home?: T;
+  items?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  home?: T;
+  items?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

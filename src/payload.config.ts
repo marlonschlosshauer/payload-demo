@@ -8,6 +8,11 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { ModuleTeaser } from './collections/Module/ModuleTeaser'
+import { Page } from '@/collections/Page'
+import { ExternalLink, InternalLink } from '@/collections/Link'
+import { ModuleCTA } from '@/collections/Module/ModuleCTA'
+import { Footer, Navigation } from '@/globals/SiteLinks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,7 +24,19 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [
+    // shared
+    Users,
+    Media,
+    ExternalLink,
+    InternalLink,
+    // app
+    Page,
+    // modules
+    ModuleTeaser,
+    ModuleCTA,
+  ],
+  globals: [Navigation, Footer],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -1,13 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
+import { internalName } from '@/fields/shared/Name'
+
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
-    useAsTitle: 'email',
+    useAsTitle: internalName.name,
   },
   auth: true,
-  fields: [
-    // Email added by default
-    // Add more fields as needed
-  ],
+  fields: [internalName],
 }
