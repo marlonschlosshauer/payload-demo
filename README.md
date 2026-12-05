@@ -2,37 +2,27 @@
 
 This template comes configured with the bare minimum to get started on anything you need.
 
-## Quick start
+## Local development
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+1. Copy `.env.example` to `.env` and set `PAYLOAD_SECRET` to a random value, for example with `openssl rand -hex 32`.
+2. Link this checkout to the Vercel project and pull its development credentials.
 
-## Quick Start - local setup
+   ```sh
+   vercel link --project swagdog --scope gedankenessen
+   vercel env pull .env.local --scope gedankenessen
+   ```
 
-To spin up this template locally, follow these steps:
+3. Run `pnpm install` and `pnpm dev`, then open `http://localhost:3000/admin`.
 
-### Clone
+Next.js reads `POSTGRES_URL` and `BLOB_READ_WRITE_TOKEN` from `.env.local`. The Vercel environments currently share the same database and Blob store. Payload uses explicit migrations for schema changes in every environment.
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+For standalone local development, set `POSTGRES_URL` in `.env` to your own Postgres database and omit the Vercel env pull. Run `pnpm payload migrate` to initialize that database. When `BLOB_READ_WRITE_TOKEN` is unset, Payload stores uploads locally.
 
-### Development
+## Deployment
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+The Vercel project uses Neon for Postgres and Vercel Blob for the `media` collection. Vercel supplies the storage credentials and `PAYLOAD_SECRET` to preview and production deployments. Files in the Blob store are public, matching the collection's public read access.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
-
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
-
-#### Docker (Optional)
-
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
-
-To do so, follow these steps:
-
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Apply new Payload migrations to the database used by the target environment before deploying. Run `pnpm payload migrate` with that environment's `POSTGRES_URL`. Use `vercel` for a preview deployment or `vercel --prod` for production.
 
 ## How it works
 
@@ -50,17 +40,7 @@ See the [Collections](https://payloadcms.com/docs/configuration/collections) doc
 
 - #### Media
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+  This collection stores uploads and their metadata. The admin panel can upload files directly to Vercel Blob when the storage token is configured.
 
 ## Questions
 
