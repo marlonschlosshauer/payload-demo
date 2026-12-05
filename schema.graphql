@@ -1,0 +1,6610 @@
+type Query {
+  User(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): User
+  Users(draft: Boolean, where: User_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): Users
+  countUsers(draft: Boolean, trash: Boolean, where: User_where): countUsers
+  docAccessUser(id: Int!): usersDocAccess
+  meUser: usersMe
+  initializedUser: Boolean
+  Media(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): Media
+  allMedia(draft: Boolean, where: Media_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): allMedia
+  countallMedia(draft: Boolean, trash: Boolean, where: Media_where): countallMedia
+  docAccessMedia(id: Int!): mediaDocAccess
+  LinkExternal(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): LinkExternal
+  LinkExternals(draft: Boolean, where: LinkExternal_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): LinkExternals
+  countLinkExternals(draft: Boolean, trash: Boolean, where: LinkExternal_where): countLinkExternals
+  docAccessLinkExternal(id: Int!): linkExternalDocAccess
+  LinkInternal(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): LinkInternal
+  LinkInternals(draft: Boolean, where: LinkInternal_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): LinkInternals
+  countLinkInternals(draft: Boolean, trash: Boolean, where: LinkInternal_where): countLinkInternals
+  docAccessLinkInternal(id: Int!): linkInternalDocAccess
+  Page(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): Page
+  Pages(draft: Boolean, where: Page_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): Pages
+  countPages(draft: Boolean, trash: Boolean, where: Page_where): countPages
+  docAccessPage(id: Int!): pageDocAccess
+  ModuleTeaser(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): ModuleTeaser
+  ModuleTeasers(draft: Boolean, where: ModuleTeaser_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): ModuleTeasers
+  countModuleTeasers(draft: Boolean, trash: Boolean, where: ModuleTeaser_where): countModuleTeasers
+  docAccessModuleTeaser(id: Int!): moduleTeaserDocAccess
+  ModuleCTA(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): ModuleCTA
+  ModuleCTAS(draft: Boolean, where: ModuleCTA_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): ModuleCTAS
+  countModuleCTAS(draft: Boolean, trash: Boolean, where: ModuleCTA_where): countModuleCTAS
+  docAccessModuleCTA(id: Int!): moduleCTADocAccess
+  PayloadKv(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): PayloadKv
+  PayloadKvs(draft: Boolean, where: PayloadKv_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): PayloadKvs
+  countPayloadKvs(draft: Boolean, trash: Boolean, where: PayloadKv_where): countPayloadKvs
+  docAccessPayloadKv(id: Int!): payload_kvDocAccess
+  PayloadLockedDocument(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): PayloadLockedDocument
+  PayloadLockedDocuments(draft: Boolean, where: PayloadLockedDocument_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): PayloadLockedDocuments
+  countPayloadLockedDocuments(draft: Boolean, trash: Boolean, where: PayloadLockedDocument_where): countPayloadLockedDocuments
+  docAccessPayloadLockedDocument(id: Int!): payload_locked_documentsDocAccess
+  PayloadPreference(id: Int!, draft: Boolean, select: Boolean, trash: Boolean): PayloadPreference
+  PayloadPreferences(draft: Boolean, where: PayloadPreference_where, limit: Int, page: Int, pagination: Boolean, select: Boolean, sort: String, trash: Boolean): PayloadPreferences
+  countPayloadPreferences(draft: Boolean, trash: Boolean, where: PayloadPreference_where): countPayloadPreferences
+  docAccessPayloadPreference(id: Int!): payload_preferencesDocAccess
+  Navigation(draft: Boolean, select: Boolean): Navigation
+  docAccessNavigation: navigationDocAccess
+  Footer(draft: Boolean, select: Boolean): Footer
+  docAccessFooter: footerDocAccess
+  Access: Access
+}
+
+type User {
+  id: Int!
+  internalName: String
+  updatedAt: DateTime
+  createdAt: DateTime
+  email: EmailAddress!
+  resetPasswordToken: String
+  resetPasswordExpiration: DateTime
+  salt: String
+  hash: String
+  resetPasswordRequestedAt: DateTime
+  loginAttempts: Float
+  lockUntil: DateTime
+  sessions: [User_Sessions!]
+}
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""
+A field whose value conforms to the standard internet email address format as specified in HTML Spec: https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address.
+"""
+scalar EmailAddress @specifiedBy(url: "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address")
+
+type User_Sessions {
+  id: String
+  createdAt: DateTime
+  expiresAt: DateTime
+}
+
+type Users {
+  docs: [User!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input User_where {
+  internalName: User_internalName_operator
+  updatedAt: User_updatedAt_operator
+  createdAt: User_createdAt_operator
+  email: User_email_operator
+  sessions__id: User_sessions__id_operator
+  sessions__createdAt: User_sessions__createdAt_operator
+  sessions__expiresAt: User_sessions__expiresAt_operator
+  id: User_id_operator
+  AND: [User_where_and]
+  OR: [User_where_or]
+}
+
+input User_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input User_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input User_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input User_email_operator {
+  equals: EmailAddress
+  not_equals: EmailAddress
+  like: EmailAddress
+  contains: EmailAddress
+  in: [EmailAddress]
+  not_in: [EmailAddress]
+  all: [EmailAddress]
+}
+
+input User_sessions__id_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input User_sessions__createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input User_sessions__expiresAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+}
+
+input User_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input User_where_and {
+  internalName: User_internalName_operator
+  updatedAt: User_updatedAt_operator
+  createdAt: User_createdAt_operator
+  email: User_email_operator
+  sessions__id: User_sessions__id_operator
+  sessions__createdAt: User_sessions__createdAt_operator
+  sessions__expiresAt: User_sessions__expiresAt_operator
+  id: User_id_operator
+  AND: [User_where_and]
+  OR: [User_where_or]
+}
+
+input User_where_or {
+  internalName: User_internalName_operator
+  updatedAt: User_updatedAt_operator
+  createdAt: User_createdAt_operator
+  email: User_email_operator
+  sessions__id: User_sessions__id_operator
+  sessions__createdAt: User_sessions__createdAt_operator
+  sessions__expiresAt: User_sessions__expiresAt_operator
+  id: User_id_operator
+  AND: [User_where_and]
+  OR: [User_where_or]
+}
+
+type countUsers {
+  totalDocs: Int
+}
+
+type usersDocAccess {
+  fields: UsersDocAccessFields
+  create: UsersCreateDocAccess
+  read: UsersReadDocAccess
+  update: UsersUpdateDocAccess
+  delete: UsersDeleteDocAccess
+  unlock: UsersUnlockDocAccess
+}
+
+type UsersDocAccessFields {
+  internalName: UsersDocAccessFields_internalName
+  updatedAt: UsersDocAccessFields_updatedAt
+  createdAt: UsersDocAccessFields_createdAt
+  email: UsersDocAccessFields_email
+  sessions: UsersDocAccessFields_sessions
+}
+
+type UsersDocAccessFields_internalName {
+  create: UsersDocAccessFields_internalName_Create
+  read: UsersDocAccessFields_internalName_Read
+  update: UsersDocAccessFields_internalName_Update
+  delete: UsersDocAccessFields_internalName_Delete
+}
+
+type UsersDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_updatedAt {
+  create: UsersDocAccessFields_updatedAt_Create
+  read: UsersDocAccessFields_updatedAt_Read
+  update: UsersDocAccessFields_updatedAt_Update
+  delete: UsersDocAccessFields_updatedAt_Delete
+}
+
+type UsersDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_createdAt {
+  create: UsersDocAccessFields_createdAt_Create
+  read: UsersDocAccessFields_createdAt_Read
+  update: UsersDocAccessFields_createdAt_Update
+  delete: UsersDocAccessFields_createdAt_Delete
+}
+
+type UsersDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_email {
+  create: UsersDocAccessFields_email_Create
+  read: UsersDocAccessFields_email_Read
+  update: UsersDocAccessFields_email_Update
+  delete: UsersDocAccessFields_email_Delete
+}
+
+type UsersDocAccessFields_email_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_email_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_email_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_email_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions {
+  create: UsersDocAccessFields_sessions_Create
+  read: UsersDocAccessFields_sessions_Read
+  update: UsersDocAccessFields_sessions_Update
+  delete: UsersDocAccessFields_sessions_Delete
+  fields: UsersDocAccessFields_sessions_Fields
+}
+
+type UsersDocAccessFields_sessions_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_Fields {
+  id: UsersDocAccessFields_sessions_id
+  createdAt: UsersDocAccessFields_sessions_createdAt
+  expiresAt: UsersDocAccessFields_sessions_expiresAt
+}
+
+type UsersDocAccessFields_sessions_id {
+  create: UsersDocAccessFields_sessions_id_Create
+  read: UsersDocAccessFields_sessions_id_Read
+  update: UsersDocAccessFields_sessions_id_Update
+  delete: UsersDocAccessFields_sessions_id_Delete
+}
+
+type UsersDocAccessFields_sessions_id_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_id_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_id_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_id_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_createdAt {
+  create: UsersDocAccessFields_sessions_createdAt_Create
+  read: UsersDocAccessFields_sessions_createdAt_Read
+  update: UsersDocAccessFields_sessions_createdAt_Update
+  delete: UsersDocAccessFields_sessions_createdAt_Delete
+}
+
+type UsersDocAccessFields_sessions_createdAt_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_createdAt_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_createdAt_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_createdAt_Delete {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_expiresAt {
+  create: UsersDocAccessFields_sessions_expiresAt_Create
+  read: UsersDocAccessFields_sessions_expiresAt_Read
+  update: UsersDocAccessFields_sessions_expiresAt_Update
+  delete: UsersDocAccessFields_sessions_expiresAt_Delete
+}
+
+type UsersDocAccessFields_sessions_expiresAt_Create {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_expiresAt_Read {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_expiresAt_Update {
+  permission: Boolean!
+}
+
+type UsersDocAccessFields_sessions_expiresAt_Delete {
+  permission: Boolean!
+}
+
+type UsersCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+type UsersReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersUnlockDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type usersMe {
+  collection: String
+  exp: Int
+  strategy: String
+  token: String
+  user: User
+}
+
+type Media {
+  id: Int!
+  internalName: String
+  alt: String!
+  copyright: String
+  expiration: DateTime
+  prefix: String
+  _objectKey: String
+  updatedAt: DateTime
+  createdAt: DateTime
+  url: String
+  thumbnailURL: String
+  filename: String
+  mimeType: String
+  filesize: Float
+  width: Float
+  height: Float
+  focalX: Float
+  focalY: Float
+}
+
+type allMedia {
+  docs: [Media!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input Media_where {
+  internalName: Media_internalName_operator
+  alt: Media_alt_operator
+  copyright: Media_copyright_operator
+  expiration: Media_expiration_operator
+  prefix: Media_prefix_operator
+  _objectKey: Media__objectKey_operator
+  updatedAt: Media_updatedAt_operator
+  createdAt: Media_createdAt_operator
+  url: Media_url_operator
+  thumbnailURL: Media_thumbnailURL_operator
+  filename: Media_filename_operator
+  mimeType: Media_mimeType_operator
+  filesize: Media_filesize_operator
+  width: Media_width_operator
+  height: Media_height_operator
+  focalX: Media_focalX_operator
+  focalY: Media_focalY_operator
+  id: Media_id_operator
+  AND: [Media_where_and]
+  OR: [Media_where_or]
+}
+
+input Media_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_alt_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input Media_copyright_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_expiration_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input Media_prefix_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media__objectKey_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input Media_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input Media_url_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_thumbnailURL_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_filename_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_mimeType_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Media_filesize_operator {
+  equals: Float
+  not_equals: Float
+  greater_than_equal: Float
+  greater_than: Float
+  less_than_equal: Float
+  less_than: Float
+  exists: Boolean
+}
+
+input Media_width_operator {
+  equals: Float
+  not_equals: Float
+  greater_than_equal: Float
+  greater_than: Float
+  less_than_equal: Float
+  less_than: Float
+  exists: Boolean
+}
+
+input Media_height_operator {
+  equals: Float
+  not_equals: Float
+  greater_than_equal: Float
+  greater_than: Float
+  less_than_equal: Float
+  less_than: Float
+  exists: Boolean
+}
+
+input Media_focalX_operator {
+  equals: Float
+  not_equals: Float
+  greater_than_equal: Float
+  greater_than: Float
+  less_than_equal: Float
+  less_than: Float
+  exists: Boolean
+}
+
+input Media_focalY_operator {
+  equals: Float
+  not_equals: Float
+  greater_than_equal: Float
+  greater_than: Float
+  less_than_equal: Float
+  less_than: Float
+  exists: Boolean
+}
+
+input Media_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input Media_where_and {
+  internalName: Media_internalName_operator
+  alt: Media_alt_operator
+  copyright: Media_copyright_operator
+  expiration: Media_expiration_operator
+  prefix: Media_prefix_operator
+  _objectKey: Media__objectKey_operator
+  updatedAt: Media_updatedAt_operator
+  createdAt: Media_createdAt_operator
+  url: Media_url_operator
+  thumbnailURL: Media_thumbnailURL_operator
+  filename: Media_filename_operator
+  mimeType: Media_mimeType_operator
+  filesize: Media_filesize_operator
+  width: Media_width_operator
+  height: Media_height_operator
+  focalX: Media_focalX_operator
+  focalY: Media_focalY_operator
+  id: Media_id_operator
+  AND: [Media_where_and]
+  OR: [Media_where_or]
+}
+
+input Media_where_or {
+  internalName: Media_internalName_operator
+  alt: Media_alt_operator
+  copyright: Media_copyright_operator
+  expiration: Media_expiration_operator
+  prefix: Media_prefix_operator
+  _objectKey: Media__objectKey_operator
+  updatedAt: Media_updatedAt_operator
+  createdAt: Media_createdAt_operator
+  url: Media_url_operator
+  thumbnailURL: Media_thumbnailURL_operator
+  filename: Media_filename_operator
+  mimeType: Media_mimeType_operator
+  filesize: Media_filesize_operator
+  width: Media_width_operator
+  height: Media_height_operator
+  focalX: Media_focalX_operator
+  focalY: Media_focalY_operator
+  id: Media_id_operator
+  AND: [Media_where_and]
+  OR: [Media_where_or]
+}
+
+type countallMedia {
+  totalDocs: Int
+}
+
+type mediaDocAccess {
+  fields: MediaDocAccessFields
+  create: MediaCreateDocAccess
+  read: MediaReadDocAccess
+  update: MediaUpdateDocAccess
+  delete: MediaDeleteDocAccess
+}
+
+type MediaDocAccessFields {
+  internalName: MediaDocAccessFields_internalName
+  alt: MediaDocAccessFields_alt
+  copyright: MediaDocAccessFields_copyright
+  expiration: MediaDocAccessFields_expiration
+  prefix: MediaDocAccessFields_prefix
+  _objectKey: MediaDocAccessFields__objectKey
+  updatedAt: MediaDocAccessFields_updatedAt
+  createdAt: MediaDocAccessFields_createdAt
+  url: MediaDocAccessFields_url
+  thumbnailURL: MediaDocAccessFields_thumbnailURL
+  filename: MediaDocAccessFields_filename
+  mimeType: MediaDocAccessFields_mimeType
+  filesize: MediaDocAccessFields_filesize
+  width: MediaDocAccessFields_width
+  height: MediaDocAccessFields_height
+  focalX: MediaDocAccessFields_focalX
+  focalY: MediaDocAccessFields_focalY
+}
+
+type MediaDocAccessFields_internalName {
+  create: MediaDocAccessFields_internalName_Create
+  read: MediaDocAccessFields_internalName_Read
+  update: MediaDocAccessFields_internalName_Update
+  delete: MediaDocAccessFields_internalName_Delete
+}
+
+type MediaDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_alt {
+  create: MediaDocAccessFields_alt_Create
+  read: MediaDocAccessFields_alt_Read
+  update: MediaDocAccessFields_alt_Update
+  delete: MediaDocAccessFields_alt_Delete
+}
+
+type MediaDocAccessFields_alt_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_alt_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_alt_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_alt_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_copyright {
+  create: MediaDocAccessFields_copyright_Create
+  read: MediaDocAccessFields_copyright_Read
+  update: MediaDocAccessFields_copyright_Update
+  delete: MediaDocAccessFields_copyright_Delete
+}
+
+type MediaDocAccessFields_copyright_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_copyright_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_copyright_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_copyright_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_expiration {
+  create: MediaDocAccessFields_expiration_Create
+  read: MediaDocAccessFields_expiration_Read
+  update: MediaDocAccessFields_expiration_Update
+  delete: MediaDocAccessFields_expiration_Delete
+}
+
+type MediaDocAccessFields_expiration_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_expiration_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_expiration_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_expiration_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_prefix {
+  create: MediaDocAccessFields_prefix_Create
+  read: MediaDocAccessFields_prefix_Read
+  update: MediaDocAccessFields_prefix_Update
+  delete: MediaDocAccessFields_prefix_Delete
+}
+
+type MediaDocAccessFields_prefix_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_prefix_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_prefix_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_prefix_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields__objectKey {
+  create: MediaDocAccessFields__objectKey_Create
+  read: MediaDocAccessFields__objectKey_Read
+  update: MediaDocAccessFields__objectKey_Update
+  delete: MediaDocAccessFields__objectKey_Delete
+}
+
+type MediaDocAccessFields__objectKey_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields__objectKey_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields__objectKey_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields__objectKey_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_updatedAt {
+  create: MediaDocAccessFields_updatedAt_Create
+  read: MediaDocAccessFields_updatedAt_Read
+  update: MediaDocAccessFields_updatedAt_Update
+  delete: MediaDocAccessFields_updatedAt_Delete
+}
+
+type MediaDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_createdAt {
+  create: MediaDocAccessFields_createdAt_Create
+  read: MediaDocAccessFields_createdAt_Read
+  update: MediaDocAccessFields_createdAt_Update
+  delete: MediaDocAccessFields_createdAt_Delete
+}
+
+type MediaDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_url {
+  create: MediaDocAccessFields_url_Create
+  read: MediaDocAccessFields_url_Read
+  update: MediaDocAccessFields_url_Update
+  delete: MediaDocAccessFields_url_Delete
+}
+
+type MediaDocAccessFields_url_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_url_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_url_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_url_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_thumbnailURL {
+  create: MediaDocAccessFields_thumbnailURL_Create
+  read: MediaDocAccessFields_thumbnailURL_Read
+  update: MediaDocAccessFields_thumbnailURL_Update
+  delete: MediaDocAccessFields_thumbnailURL_Delete
+}
+
+type MediaDocAccessFields_thumbnailURL_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_thumbnailURL_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_thumbnailURL_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_thumbnailURL_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filename {
+  create: MediaDocAccessFields_filename_Create
+  read: MediaDocAccessFields_filename_Read
+  update: MediaDocAccessFields_filename_Update
+  delete: MediaDocAccessFields_filename_Delete
+}
+
+type MediaDocAccessFields_filename_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filename_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filename_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filename_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_mimeType {
+  create: MediaDocAccessFields_mimeType_Create
+  read: MediaDocAccessFields_mimeType_Read
+  update: MediaDocAccessFields_mimeType_Update
+  delete: MediaDocAccessFields_mimeType_Delete
+}
+
+type MediaDocAccessFields_mimeType_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_mimeType_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_mimeType_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_mimeType_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filesize {
+  create: MediaDocAccessFields_filesize_Create
+  read: MediaDocAccessFields_filesize_Read
+  update: MediaDocAccessFields_filesize_Update
+  delete: MediaDocAccessFields_filesize_Delete
+}
+
+type MediaDocAccessFields_filesize_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filesize_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filesize_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_filesize_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_width {
+  create: MediaDocAccessFields_width_Create
+  read: MediaDocAccessFields_width_Read
+  update: MediaDocAccessFields_width_Update
+  delete: MediaDocAccessFields_width_Delete
+}
+
+type MediaDocAccessFields_width_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_width_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_width_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_width_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_height {
+  create: MediaDocAccessFields_height_Create
+  read: MediaDocAccessFields_height_Read
+  update: MediaDocAccessFields_height_Update
+  delete: MediaDocAccessFields_height_Delete
+}
+
+type MediaDocAccessFields_height_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_height_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_height_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_height_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalX {
+  create: MediaDocAccessFields_focalX_Create
+  read: MediaDocAccessFields_focalX_Read
+  update: MediaDocAccessFields_focalX_Update
+  delete: MediaDocAccessFields_focalX_Delete
+}
+
+type MediaDocAccessFields_focalX_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalX_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalX_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalX_Delete {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalY {
+  create: MediaDocAccessFields_focalY_Create
+  read: MediaDocAccessFields_focalY_Read
+  update: MediaDocAccessFields_focalY_Update
+  delete: MediaDocAccessFields_focalY_Delete
+}
+
+type MediaDocAccessFields_focalY_Create {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalY_Read {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalY_Update {
+  permission: Boolean!
+}
+
+type MediaDocAccessFields_focalY_Delete {
+  permission: Boolean!
+}
+
+type MediaCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternal {
+  id: Int!
+  internalName: String
+  label: String!
+  href: String!
+  inNewTab: Boolean
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type LinkExternals {
+  docs: [LinkExternal!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input LinkExternal_where {
+  internalName: LinkExternal_internalName_operator
+  label: LinkExternal_label_operator
+  href: LinkExternal_href_operator
+  inNewTab: LinkExternal_inNewTab_operator
+  updatedAt: LinkExternal_updatedAt_operator
+  createdAt: LinkExternal_createdAt_operator
+  id: LinkExternal_id_operator
+  AND: [LinkExternal_where_and]
+  OR: [LinkExternal_where_or]
+}
+
+input LinkExternal_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input LinkExternal_label_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input LinkExternal_href_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input LinkExternal_inNewTab_operator {
+  equals: Boolean
+  not_equals: Boolean
+  exists: Boolean
+}
+
+input LinkExternal_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input LinkExternal_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input LinkExternal_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input LinkExternal_where_and {
+  internalName: LinkExternal_internalName_operator
+  label: LinkExternal_label_operator
+  href: LinkExternal_href_operator
+  inNewTab: LinkExternal_inNewTab_operator
+  updatedAt: LinkExternal_updatedAt_operator
+  createdAt: LinkExternal_createdAt_operator
+  id: LinkExternal_id_operator
+  AND: [LinkExternal_where_and]
+  OR: [LinkExternal_where_or]
+}
+
+input LinkExternal_where_or {
+  internalName: LinkExternal_internalName_operator
+  label: LinkExternal_label_operator
+  href: LinkExternal_href_operator
+  inNewTab: LinkExternal_inNewTab_operator
+  updatedAt: LinkExternal_updatedAt_operator
+  createdAt: LinkExternal_createdAt_operator
+  id: LinkExternal_id_operator
+  AND: [LinkExternal_where_and]
+  OR: [LinkExternal_where_or]
+}
+
+type countLinkExternals {
+  totalDocs: Int
+}
+
+type linkExternalDocAccess {
+  fields: LinkExternalDocAccessFields
+  create: LinkExternalCreateDocAccess
+  read: LinkExternalReadDocAccess
+  update: LinkExternalUpdateDocAccess
+  delete: LinkExternalDeleteDocAccess
+}
+
+type LinkExternalDocAccessFields {
+  internalName: LinkExternalDocAccessFields_internalName
+  label: LinkExternalDocAccessFields_label
+  href: LinkExternalDocAccessFields_href
+  inNewTab: LinkExternalDocAccessFields_inNewTab
+  updatedAt: LinkExternalDocAccessFields_updatedAt
+  createdAt: LinkExternalDocAccessFields_createdAt
+}
+
+type LinkExternalDocAccessFields_internalName {
+  create: LinkExternalDocAccessFields_internalName_Create
+  read: LinkExternalDocAccessFields_internalName_Read
+  update: LinkExternalDocAccessFields_internalName_Update
+  delete: LinkExternalDocAccessFields_internalName_Delete
+}
+
+type LinkExternalDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_label {
+  create: LinkExternalDocAccessFields_label_Create
+  read: LinkExternalDocAccessFields_label_Read
+  update: LinkExternalDocAccessFields_label_Update
+  delete: LinkExternalDocAccessFields_label_Delete
+}
+
+type LinkExternalDocAccessFields_label_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_label_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_label_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_label_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_href {
+  create: LinkExternalDocAccessFields_href_Create
+  read: LinkExternalDocAccessFields_href_Read
+  update: LinkExternalDocAccessFields_href_Update
+  delete: LinkExternalDocAccessFields_href_Delete
+}
+
+type LinkExternalDocAccessFields_href_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_href_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_href_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_href_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_inNewTab {
+  create: LinkExternalDocAccessFields_inNewTab_Create
+  read: LinkExternalDocAccessFields_inNewTab_Read
+  update: LinkExternalDocAccessFields_inNewTab_Update
+  delete: LinkExternalDocAccessFields_inNewTab_Delete
+}
+
+type LinkExternalDocAccessFields_inNewTab_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_inNewTab_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_inNewTab_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_inNewTab_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_updatedAt {
+  create: LinkExternalDocAccessFields_updatedAt_Create
+  read: LinkExternalDocAccessFields_updatedAt_Read
+  update: LinkExternalDocAccessFields_updatedAt_Update
+  delete: LinkExternalDocAccessFields_updatedAt_Delete
+}
+
+type LinkExternalDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_createdAt {
+  create: LinkExternalDocAccessFields_createdAt_Create
+  read: LinkExternalDocAccessFields_createdAt_Read
+  update: LinkExternalDocAccessFields_createdAt_Update
+  delete: LinkExternalDocAccessFields_createdAt_Delete
+}
+
+type LinkExternalDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type LinkExternalDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternal {
+  id: Int!
+  internalName: String
+  label: String!
+  page: Page
+  inNewTab: Boolean
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type Page {
+  id: Int!
+  internalName: String
+  slug: String!
+  content: [Page_Content!]
+  seoTitle: String
+  seoDescription: String
+  seoIndex: Boolean
+  seoFollow: Boolean
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+union Page_Content = PageLanding
+
+type PageLanding {
+  modules: [PageLanding_Modules_Relationship!]
+  brand: PageLanding_brand
+  id: String
+  blockName: String
+  blockType: String
+}
+
+type PageLanding_Modules_Relationship {
+  relationTo: PageLanding_Modules_RelationTo
+  value: PageLanding_Modules
+}
+
+enum PageLanding_Modules_RelationTo {
+  moduleTeaser
+  moduleCTA
+}
+
+union PageLanding_Modules = ModuleTeaser | ModuleCTA
+
+type ModuleTeaser {
+  id: Int!
+  internalName: String
+  headline: String!
+  description(depth: Int): JSON!
+  media: Media
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+type ModuleCTA {
+  id: Int!
+  internalName: String
+  headline: String!
+  description(depth: Int): JSON!
+  cta: ModuleCTA_Cta_Relationship
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type ModuleCTA_Cta_Relationship {
+  relationTo: ModuleCTA_Cta_RelationTo
+  value: ModuleCTA_Cta
+}
+
+enum ModuleCTA_Cta_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+union ModuleCTA_Cta = LinkInternal | LinkExternal
+
+enum PageLanding_brand {
+  default
+  wine
+  nature
+  city
+  enjoy
+}
+
+type LinkInternals {
+  docs: [LinkInternal!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input LinkInternal_where {
+  internalName: LinkInternal_internalName_operator
+  label: LinkInternal_label_operator
+  page: LinkInternal_page_operator
+  inNewTab: LinkInternal_inNewTab_operator
+  updatedAt: LinkInternal_updatedAt_operator
+  createdAt: LinkInternal_createdAt_operator
+  id: LinkInternal_id_operator
+  AND: [LinkInternal_where_and]
+  OR: [LinkInternal_where_or]
+}
+
+input LinkInternal_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input LinkInternal_label_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input LinkInternal_page_operator {
+  equals: JSON
+  not_equals: JSON
+  in: [JSON]
+  not_in: [JSON]
+  all: [JSON]
+}
+
+input LinkInternal_inNewTab_operator {
+  equals: Boolean
+  not_equals: Boolean
+  exists: Boolean
+}
+
+input LinkInternal_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input LinkInternal_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input LinkInternal_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input LinkInternal_where_and {
+  internalName: LinkInternal_internalName_operator
+  label: LinkInternal_label_operator
+  page: LinkInternal_page_operator
+  inNewTab: LinkInternal_inNewTab_operator
+  updatedAt: LinkInternal_updatedAt_operator
+  createdAt: LinkInternal_createdAt_operator
+  id: LinkInternal_id_operator
+  AND: [LinkInternal_where_and]
+  OR: [LinkInternal_where_or]
+}
+
+input LinkInternal_where_or {
+  internalName: LinkInternal_internalName_operator
+  label: LinkInternal_label_operator
+  page: LinkInternal_page_operator
+  inNewTab: LinkInternal_inNewTab_operator
+  updatedAt: LinkInternal_updatedAt_operator
+  createdAt: LinkInternal_createdAt_operator
+  id: LinkInternal_id_operator
+  AND: [LinkInternal_where_and]
+  OR: [LinkInternal_where_or]
+}
+
+type countLinkInternals {
+  totalDocs: Int
+}
+
+type linkInternalDocAccess {
+  fields: LinkInternalDocAccessFields
+  create: LinkInternalCreateDocAccess
+  read: LinkInternalReadDocAccess
+  update: LinkInternalUpdateDocAccess
+  delete: LinkInternalDeleteDocAccess
+}
+
+type LinkInternalDocAccessFields {
+  internalName: LinkInternalDocAccessFields_internalName
+  label: LinkInternalDocAccessFields_label
+  page: LinkInternalDocAccessFields_page
+  inNewTab: LinkInternalDocAccessFields_inNewTab
+  updatedAt: LinkInternalDocAccessFields_updatedAt
+  createdAt: LinkInternalDocAccessFields_createdAt
+}
+
+type LinkInternalDocAccessFields_internalName {
+  create: LinkInternalDocAccessFields_internalName_Create
+  read: LinkInternalDocAccessFields_internalName_Read
+  update: LinkInternalDocAccessFields_internalName_Update
+  delete: LinkInternalDocAccessFields_internalName_Delete
+}
+
+type LinkInternalDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_label {
+  create: LinkInternalDocAccessFields_label_Create
+  read: LinkInternalDocAccessFields_label_Read
+  update: LinkInternalDocAccessFields_label_Update
+  delete: LinkInternalDocAccessFields_label_Delete
+}
+
+type LinkInternalDocAccessFields_label_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_label_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_label_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_label_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_page {
+  create: LinkInternalDocAccessFields_page_Create
+  read: LinkInternalDocAccessFields_page_Read
+  update: LinkInternalDocAccessFields_page_Update
+  delete: LinkInternalDocAccessFields_page_Delete
+}
+
+type LinkInternalDocAccessFields_page_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_page_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_page_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_page_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_inNewTab {
+  create: LinkInternalDocAccessFields_inNewTab_Create
+  read: LinkInternalDocAccessFields_inNewTab_Read
+  update: LinkInternalDocAccessFields_inNewTab_Update
+  delete: LinkInternalDocAccessFields_inNewTab_Delete
+}
+
+type LinkInternalDocAccessFields_inNewTab_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_inNewTab_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_inNewTab_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_inNewTab_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_updatedAt {
+  create: LinkInternalDocAccessFields_updatedAt_Create
+  read: LinkInternalDocAccessFields_updatedAt_Read
+  update: LinkInternalDocAccessFields_updatedAt_Update
+  delete: LinkInternalDocAccessFields_updatedAt_Delete
+}
+
+type LinkInternalDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_createdAt {
+  create: LinkInternalDocAccessFields_createdAt_Create
+  read: LinkInternalDocAccessFields_createdAt_Read
+  update: LinkInternalDocAccessFields_createdAt_Update
+  delete: LinkInternalDocAccessFields_createdAt_Delete
+}
+
+type LinkInternalDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type LinkInternalDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type Pages {
+  docs: [Page!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input Page_where {
+  internalName: Page_internalName_operator
+  slug: Page_slug_operator
+  seoTitle: Page_seoTitle_operator
+  seoDescription: Page_seoDescription_operator
+  seoIndex: Page_seoIndex_operator
+  seoFollow: Page_seoFollow_operator
+  updatedAt: Page_updatedAt_operator
+  createdAt: Page_createdAt_operator
+  id: Page_id_operator
+  AND: [Page_where_and]
+  OR: [Page_where_or]
+}
+
+input Page_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Page_slug_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input Page_seoTitle_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Page_seoDescription_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input Page_seoIndex_operator {
+  equals: Boolean
+  not_equals: Boolean
+  exists: Boolean
+}
+
+input Page_seoFollow_operator {
+  equals: Boolean
+  not_equals: Boolean
+  exists: Boolean
+}
+
+input Page_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input Page_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input Page_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input Page_where_and {
+  internalName: Page_internalName_operator
+  slug: Page_slug_operator
+  seoTitle: Page_seoTitle_operator
+  seoDescription: Page_seoDescription_operator
+  seoIndex: Page_seoIndex_operator
+  seoFollow: Page_seoFollow_operator
+  updatedAt: Page_updatedAt_operator
+  createdAt: Page_createdAt_operator
+  id: Page_id_operator
+  AND: [Page_where_and]
+  OR: [Page_where_or]
+}
+
+input Page_where_or {
+  internalName: Page_internalName_operator
+  slug: Page_slug_operator
+  seoTitle: Page_seoTitle_operator
+  seoDescription: Page_seoDescription_operator
+  seoIndex: Page_seoIndex_operator
+  seoFollow: Page_seoFollow_operator
+  updatedAt: Page_updatedAt_operator
+  createdAt: Page_createdAt_operator
+  id: Page_id_operator
+  AND: [Page_where_and]
+  OR: [Page_where_or]
+}
+
+type countPages {
+  totalDocs: Int
+}
+
+type pageDocAccess {
+  fields: PageDocAccessFields
+  create: PageCreateDocAccess
+  read: PageReadDocAccess
+  update: PageUpdateDocAccess
+  delete: PageDeleteDocAccess
+}
+
+type PageDocAccessFields {
+  internalName: PageDocAccessFields_internalName
+  slug: PageDocAccessFields_slug
+  content: PageDocAccessFields_content
+  seoTitle: PageDocAccessFields_seoTitle
+  seoDescription: PageDocAccessFields_seoDescription
+  seoIndex: PageDocAccessFields_seoIndex
+  seoFollow: PageDocAccessFields_seoFollow
+  updatedAt: PageDocAccessFields_updatedAt
+  createdAt: PageDocAccessFields_createdAt
+}
+
+type PageDocAccessFields_internalName {
+  create: PageDocAccessFields_internalName_Create
+  read: PageDocAccessFields_internalName_Read
+  update: PageDocAccessFields_internalName_Update
+  delete: PageDocAccessFields_internalName_Delete
+}
+
+type PageDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_slug {
+  create: PageDocAccessFields_slug_Create
+  read: PageDocAccessFields_slug_Read
+  update: PageDocAccessFields_slug_Update
+  delete: PageDocAccessFields_slug_Delete
+}
+
+type PageDocAccessFields_slug_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_slug_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_slug_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_slug_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_content {
+  create: PageDocAccessFields_content_Create
+  read: PageDocAccessFields_content_Read
+  update: PageDocAccessFields_content_Update
+  delete: PageDocAccessFields_content_Delete
+}
+
+type PageDocAccessFields_content_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_content_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_content_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_content_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoTitle {
+  create: PageDocAccessFields_seoTitle_Create
+  read: PageDocAccessFields_seoTitle_Read
+  update: PageDocAccessFields_seoTitle_Update
+  delete: PageDocAccessFields_seoTitle_Delete
+}
+
+type PageDocAccessFields_seoTitle_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoTitle_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoTitle_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoTitle_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoDescription {
+  create: PageDocAccessFields_seoDescription_Create
+  read: PageDocAccessFields_seoDescription_Read
+  update: PageDocAccessFields_seoDescription_Update
+  delete: PageDocAccessFields_seoDescription_Delete
+}
+
+type PageDocAccessFields_seoDescription_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoDescription_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoDescription_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoDescription_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoIndex {
+  create: PageDocAccessFields_seoIndex_Create
+  read: PageDocAccessFields_seoIndex_Read
+  update: PageDocAccessFields_seoIndex_Update
+  delete: PageDocAccessFields_seoIndex_Delete
+}
+
+type PageDocAccessFields_seoIndex_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoIndex_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoIndex_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoIndex_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoFollow {
+  create: PageDocAccessFields_seoFollow_Create
+  read: PageDocAccessFields_seoFollow_Read
+  update: PageDocAccessFields_seoFollow_Update
+  delete: PageDocAccessFields_seoFollow_Delete
+}
+
+type PageDocAccessFields_seoFollow_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoFollow_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoFollow_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_seoFollow_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_updatedAt {
+  create: PageDocAccessFields_updatedAt_Create
+  read: PageDocAccessFields_updatedAt_Read
+  update: PageDocAccessFields_updatedAt_Update
+  delete: PageDocAccessFields_updatedAt_Delete
+}
+
+type PageDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_createdAt {
+  create: PageDocAccessFields_createdAt_Create
+  read: PageDocAccessFields_createdAt_Read
+  update: PageDocAccessFields_createdAt_Update
+  delete: PageDocAccessFields_createdAt_Delete
+}
+
+type PageDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PageDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PageCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeasers {
+  docs: [ModuleTeaser!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input ModuleTeaser_where {
+  internalName: ModuleTeaser_internalName_operator
+  headline: ModuleTeaser_headline_operator
+  description: ModuleTeaser_description_operator
+  media: ModuleTeaser_media_operator
+  updatedAt: ModuleTeaser_updatedAt_operator
+  createdAt: ModuleTeaser_createdAt_operator
+  id: ModuleTeaser_id_operator
+  AND: [ModuleTeaser_where_and]
+  OR: [ModuleTeaser_where_or]
+}
+
+input ModuleTeaser_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input ModuleTeaser_headline_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input ModuleTeaser_description_operator {
+  equals: JSON
+  not_equals: JSON
+  like: JSON
+  contains: JSON
+}
+
+input ModuleTeaser_media_operator {
+  equals: JSON
+  not_equals: JSON
+  in: [JSON]
+  not_in: [JSON]
+  all: [JSON]
+}
+
+input ModuleTeaser_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input ModuleTeaser_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input ModuleTeaser_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input ModuleTeaser_where_and {
+  internalName: ModuleTeaser_internalName_operator
+  headline: ModuleTeaser_headline_operator
+  description: ModuleTeaser_description_operator
+  media: ModuleTeaser_media_operator
+  updatedAt: ModuleTeaser_updatedAt_operator
+  createdAt: ModuleTeaser_createdAt_operator
+  id: ModuleTeaser_id_operator
+  AND: [ModuleTeaser_where_and]
+  OR: [ModuleTeaser_where_or]
+}
+
+input ModuleTeaser_where_or {
+  internalName: ModuleTeaser_internalName_operator
+  headline: ModuleTeaser_headline_operator
+  description: ModuleTeaser_description_operator
+  media: ModuleTeaser_media_operator
+  updatedAt: ModuleTeaser_updatedAt_operator
+  createdAt: ModuleTeaser_createdAt_operator
+  id: ModuleTeaser_id_operator
+  AND: [ModuleTeaser_where_and]
+  OR: [ModuleTeaser_where_or]
+}
+
+type countModuleTeasers {
+  totalDocs: Int
+}
+
+type moduleTeaserDocAccess {
+  fields: ModuleTeaserDocAccessFields
+  create: ModuleTeaserCreateDocAccess
+  read: ModuleTeaserReadDocAccess
+  update: ModuleTeaserUpdateDocAccess
+  delete: ModuleTeaserDeleteDocAccess
+}
+
+type ModuleTeaserDocAccessFields {
+  internalName: ModuleTeaserDocAccessFields_internalName
+  headline: ModuleTeaserDocAccessFields_headline
+  description: ModuleTeaserDocAccessFields_description
+  media: ModuleTeaserDocAccessFields_media
+  updatedAt: ModuleTeaserDocAccessFields_updatedAt
+  createdAt: ModuleTeaserDocAccessFields_createdAt
+}
+
+type ModuleTeaserDocAccessFields_internalName {
+  create: ModuleTeaserDocAccessFields_internalName_Create
+  read: ModuleTeaserDocAccessFields_internalName_Read
+  update: ModuleTeaserDocAccessFields_internalName_Update
+  delete: ModuleTeaserDocAccessFields_internalName_Delete
+}
+
+type ModuleTeaserDocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_headline {
+  create: ModuleTeaserDocAccessFields_headline_Create
+  read: ModuleTeaserDocAccessFields_headline_Read
+  update: ModuleTeaserDocAccessFields_headline_Update
+  delete: ModuleTeaserDocAccessFields_headline_Delete
+}
+
+type ModuleTeaserDocAccessFields_headline_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_headline_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_headline_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_headline_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_description {
+  create: ModuleTeaserDocAccessFields_description_Create
+  read: ModuleTeaserDocAccessFields_description_Read
+  update: ModuleTeaserDocAccessFields_description_Update
+  delete: ModuleTeaserDocAccessFields_description_Delete
+}
+
+type ModuleTeaserDocAccessFields_description_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_description_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_description_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_description_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_media {
+  create: ModuleTeaserDocAccessFields_media_Create
+  read: ModuleTeaserDocAccessFields_media_Read
+  update: ModuleTeaserDocAccessFields_media_Update
+  delete: ModuleTeaserDocAccessFields_media_Delete
+}
+
+type ModuleTeaserDocAccessFields_media_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_media_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_media_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_media_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_updatedAt {
+  create: ModuleTeaserDocAccessFields_updatedAt_Create
+  read: ModuleTeaserDocAccessFields_updatedAt_Read
+  update: ModuleTeaserDocAccessFields_updatedAt_Update
+  delete: ModuleTeaserDocAccessFields_updatedAt_Delete
+}
+
+type ModuleTeaserDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_createdAt {
+  create: ModuleTeaserDocAccessFields_createdAt_Create
+  read: ModuleTeaserDocAccessFields_createdAt_Read
+  update: ModuleTeaserDocAccessFields_createdAt_Update
+  delete: ModuleTeaserDocAccessFields_createdAt_Delete
+}
+
+type ModuleTeaserDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTAS {
+  docs: [ModuleCTA!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input ModuleCTA_where {
+  internalName: ModuleCTA_internalName_operator
+  headline: ModuleCTA_headline_operator
+  description: ModuleCTA_description_operator
+  cta: ModuleCTA_cta_Relation
+  updatedAt: ModuleCTA_updatedAt_operator
+  createdAt: ModuleCTA_createdAt_operator
+  id: ModuleCTA_id_operator
+  AND: [ModuleCTA_where_and]
+  OR: [ModuleCTA_where_or]
+}
+
+input ModuleCTA_internalName_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input ModuleCTA_headline_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input ModuleCTA_description_operator {
+  equals: JSON
+  not_equals: JSON
+  like: JSON
+  contains: JSON
+}
+
+input ModuleCTA_cta_Relation {
+  relationTo: ModuleCTA_cta_Relation_RelationTo
+  value: JSON
+}
+
+enum ModuleCTA_cta_Relation_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+input ModuleCTA_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input ModuleCTA_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input ModuleCTA_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input ModuleCTA_where_and {
+  internalName: ModuleCTA_internalName_operator
+  headline: ModuleCTA_headline_operator
+  description: ModuleCTA_description_operator
+  cta: ModuleCTA_cta_Relation
+  updatedAt: ModuleCTA_updatedAt_operator
+  createdAt: ModuleCTA_createdAt_operator
+  id: ModuleCTA_id_operator
+  AND: [ModuleCTA_where_and]
+  OR: [ModuleCTA_where_or]
+}
+
+input ModuleCTA_where_or {
+  internalName: ModuleCTA_internalName_operator
+  headline: ModuleCTA_headline_operator
+  description: ModuleCTA_description_operator
+  cta: ModuleCTA_cta_Relation
+  updatedAt: ModuleCTA_updatedAt_operator
+  createdAt: ModuleCTA_createdAt_operator
+  id: ModuleCTA_id_operator
+  AND: [ModuleCTA_where_and]
+  OR: [ModuleCTA_where_or]
+}
+
+type countModuleCTAS {
+  totalDocs: Int
+}
+
+type moduleCTADocAccess {
+  fields: ModuleCTADocAccessFields
+  create: ModuleCTACreateDocAccess
+  read: ModuleCTAReadDocAccess
+  update: ModuleCTAUpdateDocAccess
+  delete: ModuleCTADeleteDocAccess
+}
+
+type ModuleCTADocAccessFields {
+  internalName: ModuleCTADocAccessFields_internalName
+  headline: ModuleCTADocAccessFields_headline
+  description: ModuleCTADocAccessFields_description
+  cta: ModuleCTADocAccessFields_cta
+  updatedAt: ModuleCTADocAccessFields_updatedAt
+  createdAt: ModuleCTADocAccessFields_createdAt
+}
+
+type ModuleCTADocAccessFields_internalName {
+  create: ModuleCTADocAccessFields_internalName_Create
+  read: ModuleCTADocAccessFields_internalName_Read
+  update: ModuleCTADocAccessFields_internalName_Update
+  delete: ModuleCTADocAccessFields_internalName_Delete
+}
+
+type ModuleCTADocAccessFields_internalName_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_internalName_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_internalName_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_headline {
+  create: ModuleCTADocAccessFields_headline_Create
+  read: ModuleCTADocAccessFields_headline_Read
+  update: ModuleCTADocAccessFields_headline_Update
+  delete: ModuleCTADocAccessFields_headline_Delete
+}
+
+type ModuleCTADocAccessFields_headline_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_headline_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_headline_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_headline_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_description {
+  create: ModuleCTADocAccessFields_description_Create
+  read: ModuleCTADocAccessFields_description_Read
+  update: ModuleCTADocAccessFields_description_Update
+  delete: ModuleCTADocAccessFields_description_Delete
+}
+
+type ModuleCTADocAccessFields_description_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_description_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_description_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_description_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_cta {
+  create: ModuleCTADocAccessFields_cta_Create
+  read: ModuleCTADocAccessFields_cta_Read
+  update: ModuleCTADocAccessFields_cta_Update
+  delete: ModuleCTADocAccessFields_cta_Delete
+}
+
+type ModuleCTADocAccessFields_cta_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_cta_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_cta_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_cta_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_updatedAt {
+  create: ModuleCTADocAccessFields_updatedAt_Create
+  read: ModuleCTADocAccessFields_updatedAt_Read
+  update: ModuleCTADocAccessFields_updatedAt_Update
+  delete: ModuleCTADocAccessFields_updatedAt_Delete
+}
+
+type ModuleCTADocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_createdAt {
+  create: ModuleCTADocAccessFields_createdAt_Create
+  read: ModuleCTADocAccessFields_createdAt_Read
+  update: ModuleCTADocAccessFields_createdAt_Update
+  delete: ModuleCTADocAccessFields_createdAt_Delete
+}
+
+type ModuleCTADocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type ModuleCTADocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTACreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTAReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTAUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTADeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKv {
+  id: Int!
+  key: String!
+  data: JSON!
+}
+
+type PayloadKvs {
+  docs: [PayloadKv!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input PayloadKv_where {
+  key: PayloadKv_key_operator
+  data: PayloadKv_data_operator
+  id: PayloadKv_id_operator
+  AND: [PayloadKv_where_and]
+  OR: [PayloadKv_where_or]
+}
+
+input PayloadKv_key_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+}
+
+input PayloadKv_data_operator {
+  equals: JSON
+  not_equals: JSON
+  like: JSON
+  contains: JSON
+  within: JSON
+  intersects: JSON
+}
+
+input PayloadKv_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input PayloadKv_where_and {
+  key: PayloadKv_key_operator
+  data: PayloadKv_data_operator
+  id: PayloadKv_id_operator
+  AND: [PayloadKv_where_and]
+  OR: [PayloadKv_where_or]
+}
+
+input PayloadKv_where_or {
+  key: PayloadKv_key_operator
+  data: PayloadKv_data_operator
+  id: PayloadKv_id_operator
+  AND: [PayloadKv_where_and]
+  OR: [PayloadKv_where_or]
+}
+
+type countPayloadKvs {
+  totalDocs: Int
+}
+
+type payload_kvDocAccess {
+  fields: PayloadKvDocAccessFields
+  create: PayloadKvCreateDocAccess
+  read: PayloadKvReadDocAccess
+  update: PayloadKvUpdateDocAccess
+  delete: PayloadKvDeleteDocAccess
+}
+
+type PayloadKvDocAccessFields {
+  key: PayloadKvDocAccessFields_key
+  data: PayloadKvDocAccessFields_data
+}
+
+type PayloadKvDocAccessFields_key {
+  create: PayloadKvDocAccessFields_key_Create
+  read: PayloadKvDocAccessFields_key_Read
+  update: PayloadKvDocAccessFields_key_Update
+  delete: PayloadKvDocAccessFields_key_Delete
+}
+
+type PayloadKvDocAccessFields_key_Create {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_key_Read {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_key_Update {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_key_Delete {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_data {
+  create: PayloadKvDocAccessFields_data_Create
+  read: PayloadKvDocAccessFields_data_Read
+  update: PayloadKvDocAccessFields_data_Update
+  delete: PayloadKvDocAccessFields_data_Delete
+}
+
+type PayloadKvDocAccessFields_data_Create {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_data_Read {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_data_Update {
+  permission: Boolean!
+}
+
+type PayloadKvDocAccessFields_data_Delete {
+  permission: Boolean!
+}
+
+type PayloadKvCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocument {
+  id: Int!
+  document: PayloadLockedDocument_Document_Relationship
+  globalSlug: String
+  user: PayloadLockedDocument_User_Relationship
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type PayloadLockedDocument_Document_Relationship {
+  relationTo: PayloadLockedDocument_Document_RelationTo
+  value: PayloadLockedDocument_Document
+}
+
+enum PayloadLockedDocument_Document_RelationTo {
+  users
+  media
+  linkExternal
+  linkInternal
+  page
+  moduleTeaser
+  moduleCTA
+}
+
+union PayloadLockedDocument_Document = User | Media | LinkExternal | LinkInternal | Page | ModuleTeaser | ModuleCTA
+
+type PayloadLockedDocument_User_Relationship {
+  relationTo: PayloadLockedDocument_User_RelationTo
+  value: PayloadLockedDocument_User
+}
+
+enum PayloadLockedDocument_User_RelationTo {
+  users
+}
+
+union PayloadLockedDocument_User = User
+
+type PayloadLockedDocuments {
+  docs: [PayloadLockedDocument!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input PayloadLockedDocument_where {
+  document: PayloadLockedDocument_document_Relation
+  globalSlug: PayloadLockedDocument_globalSlug_operator
+  user: PayloadLockedDocument_user_Relation
+  updatedAt: PayloadLockedDocument_updatedAt_operator
+  createdAt: PayloadLockedDocument_createdAt_operator
+  id: PayloadLockedDocument_id_operator
+  AND: [PayloadLockedDocument_where_and]
+  OR: [PayloadLockedDocument_where_or]
+}
+
+input PayloadLockedDocument_document_Relation {
+  relationTo: PayloadLockedDocument_document_Relation_RelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocument_document_Relation_RelationTo {
+  users
+  media
+  linkExternal
+  linkInternal
+  page
+  moduleTeaser
+  moduleCTA
+}
+
+input PayloadLockedDocument_globalSlug_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input PayloadLockedDocument_user_Relation {
+  relationTo: PayloadLockedDocument_user_Relation_RelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocument_user_Relation_RelationTo {
+  users
+}
+
+input PayloadLockedDocument_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input PayloadLockedDocument_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input PayloadLockedDocument_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input PayloadLockedDocument_where_and {
+  document: PayloadLockedDocument_document_Relation
+  globalSlug: PayloadLockedDocument_globalSlug_operator
+  user: PayloadLockedDocument_user_Relation
+  updatedAt: PayloadLockedDocument_updatedAt_operator
+  createdAt: PayloadLockedDocument_createdAt_operator
+  id: PayloadLockedDocument_id_operator
+  AND: [PayloadLockedDocument_where_and]
+  OR: [PayloadLockedDocument_where_or]
+}
+
+input PayloadLockedDocument_where_or {
+  document: PayloadLockedDocument_document_Relation
+  globalSlug: PayloadLockedDocument_globalSlug_operator
+  user: PayloadLockedDocument_user_Relation
+  updatedAt: PayloadLockedDocument_updatedAt_operator
+  createdAt: PayloadLockedDocument_createdAt_operator
+  id: PayloadLockedDocument_id_operator
+  AND: [PayloadLockedDocument_where_and]
+  OR: [PayloadLockedDocument_where_or]
+}
+
+type countPayloadLockedDocuments {
+  totalDocs: Int
+}
+
+type payload_locked_documentsDocAccess {
+  fields: PayloadLockedDocumentsDocAccessFields
+  create: PayloadLockedDocumentsCreateDocAccess
+  read: PayloadLockedDocumentsReadDocAccess
+  update: PayloadLockedDocumentsUpdateDocAccess
+  delete: PayloadLockedDocumentsDeleteDocAccess
+}
+
+type PayloadLockedDocumentsDocAccessFields {
+  document: PayloadLockedDocumentsDocAccessFields_document
+  globalSlug: PayloadLockedDocumentsDocAccessFields_globalSlug
+  user: PayloadLockedDocumentsDocAccessFields_user
+  updatedAt: PayloadLockedDocumentsDocAccessFields_updatedAt
+  createdAt: PayloadLockedDocumentsDocAccessFields_createdAt
+}
+
+type PayloadLockedDocumentsDocAccessFields_document {
+  create: PayloadLockedDocumentsDocAccessFields_document_Create
+  read: PayloadLockedDocumentsDocAccessFields_document_Read
+  update: PayloadLockedDocumentsDocAccessFields_document_Update
+  delete: PayloadLockedDocumentsDocAccessFields_document_Delete
+}
+
+type PayloadLockedDocumentsDocAccessFields_document_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_document_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_document_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_document_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_globalSlug {
+  create: PayloadLockedDocumentsDocAccessFields_globalSlug_Create
+  read: PayloadLockedDocumentsDocAccessFields_globalSlug_Read
+  update: PayloadLockedDocumentsDocAccessFields_globalSlug_Update
+  delete: PayloadLockedDocumentsDocAccessFields_globalSlug_Delete
+}
+
+type PayloadLockedDocumentsDocAccessFields_globalSlug_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_globalSlug_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_globalSlug_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_globalSlug_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_user {
+  create: PayloadLockedDocumentsDocAccessFields_user_Create
+  read: PayloadLockedDocumentsDocAccessFields_user_Read
+  update: PayloadLockedDocumentsDocAccessFields_user_Update
+  delete: PayloadLockedDocumentsDocAccessFields_user_Delete
+}
+
+type PayloadLockedDocumentsDocAccessFields_user_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_user_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_user_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_user_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_updatedAt {
+  create: PayloadLockedDocumentsDocAccessFields_updatedAt_Create
+  read: PayloadLockedDocumentsDocAccessFields_updatedAt_Read
+  update: PayloadLockedDocumentsDocAccessFields_updatedAt_Update
+  delete: PayloadLockedDocumentsDocAccessFields_updatedAt_Delete
+}
+
+type PayloadLockedDocumentsDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_createdAt {
+  create: PayloadLockedDocumentsDocAccessFields_createdAt_Create
+  read: PayloadLockedDocumentsDocAccessFields_createdAt_Read
+  update: PayloadLockedDocumentsDocAccessFields_createdAt_Update
+  delete: PayloadLockedDocumentsDocAccessFields_createdAt_Delete
+}
+
+type PayloadLockedDocumentsDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreference {
+  id: Int!
+  user: PayloadPreference_User_Relationship
+  key: String
+  value: JSON
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type PayloadPreference_User_Relationship {
+  relationTo: PayloadPreference_User_RelationTo
+  value: PayloadPreference_User
+}
+
+enum PayloadPreference_User_RelationTo {
+  users
+}
+
+union PayloadPreference_User = User
+
+type PayloadPreferences {
+  docs: [PayloadPreference!]!
+  hasNextPage: Boolean!
+  hasPrevPage: Boolean!
+  limit: Int!
+  nextPage: Int
+  offset: Int
+  page: Int!
+  pagingCounter: Int!
+  prevPage: Int
+  totalDocs: Int!
+  totalPages: Int!
+}
+
+input PayloadPreference_where {
+  user: PayloadPreference_user_Relation
+  key: PayloadPreference_key_operator
+  value: PayloadPreference_value_operator
+  updatedAt: PayloadPreference_updatedAt_operator
+  createdAt: PayloadPreference_createdAt_operator
+  id: PayloadPreference_id_operator
+  AND: [PayloadPreference_where_and]
+  OR: [PayloadPreference_where_or]
+}
+
+input PayloadPreference_user_Relation {
+  relationTo: PayloadPreference_user_Relation_RelationTo
+  value: JSON
+}
+
+enum PayloadPreference_user_Relation_RelationTo {
+  users
+}
+
+input PayloadPreference_key_operator {
+  equals: String
+  not_equals: String
+  like: String
+  contains: String
+  in: [String]
+  not_in: [String]
+  all: [String]
+  exists: Boolean
+}
+
+input PayloadPreference_value_operator {
+  equals: JSON
+  not_equals: JSON
+  like: JSON
+  contains: JSON
+  within: JSON
+  intersects: JSON
+  exists: Boolean
+}
+
+input PayloadPreference_updatedAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input PayloadPreference_createdAt_operator {
+  equals: DateTime
+  not_equals: DateTime
+  greater_than_equal: DateTime
+  greater_than: DateTime
+  less_than_equal: DateTime
+  less_than: DateTime
+  like: DateTime
+  exists: Boolean
+}
+
+input PayloadPreference_id_operator {
+  equals: Int
+  not_equals: Int
+  greater_than_equal: Int
+  greater_than: Int
+  less_than_equal: Int
+  less_than: Int
+  exists: Boolean
+}
+
+input PayloadPreference_where_and {
+  user: PayloadPreference_user_Relation
+  key: PayloadPreference_key_operator
+  value: PayloadPreference_value_operator
+  updatedAt: PayloadPreference_updatedAt_operator
+  createdAt: PayloadPreference_createdAt_operator
+  id: PayloadPreference_id_operator
+  AND: [PayloadPreference_where_and]
+  OR: [PayloadPreference_where_or]
+}
+
+input PayloadPreference_where_or {
+  user: PayloadPreference_user_Relation
+  key: PayloadPreference_key_operator
+  value: PayloadPreference_value_operator
+  updatedAt: PayloadPreference_updatedAt_operator
+  createdAt: PayloadPreference_createdAt_operator
+  id: PayloadPreference_id_operator
+  AND: [PayloadPreference_where_and]
+  OR: [PayloadPreference_where_or]
+}
+
+type countPayloadPreferences {
+  totalDocs: Int
+}
+
+type payload_preferencesDocAccess {
+  fields: PayloadPreferencesDocAccessFields
+  create: PayloadPreferencesCreateDocAccess
+  read: PayloadPreferencesReadDocAccess
+  update: PayloadPreferencesUpdateDocAccess
+  delete: PayloadPreferencesDeleteDocAccess
+}
+
+type PayloadPreferencesDocAccessFields {
+  user: PayloadPreferencesDocAccessFields_user
+  key: PayloadPreferencesDocAccessFields_key
+  value: PayloadPreferencesDocAccessFields_value
+  updatedAt: PayloadPreferencesDocAccessFields_updatedAt
+  createdAt: PayloadPreferencesDocAccessFields_createdAt
+}
+
+type PayloadPreferencesDocAccessFields_user {
+  create: PayloadPreferencesDocAccessFields_user_Create
+  read: PayloadPreferencesDocAccessFields_user_Read
+  update: PayloadPreferencesDocAccessFields_user_Update
+  delete: PayloadPreferencesDocAccessFields_user_Delete
+}
+
+type PayloadPreferencesDocAccessFields_user_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_user_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_user_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_user_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_key {
+  create: PayloadPreferencesDocAccessFields_key_Create
+  read: PayloadPreferencesDocAccessFields_key_Read
+  update: PayloadPreferencesDocAccessFields_key_Update
+  delete: PayloadPreferencesDocAccessFields_key_Delete
+}
+
+type PayloadPreferencesDocAccessFields_key_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_key_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_key_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_key_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_value {
+  create: PayloadPreferencesDocAccessFields_value_Create
+  read: PayloadPreferencesDocAccessFields_value_Read
+  update: PayloadPreferencesDocAccessFields_value_Update
+  delete: PayloadPreferencesDocAccessFields_value_Delete
+}
+
+type PayloadPreferencesDocAccessFields_value_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_value_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_value_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_value_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_updatedAt {
+  create: PayloadPreferencesDocAccessFields_updatedAt_Create
+  read: PayloadPreferencesDocAccessFields_updatedAt_Read
+  update: PayloadPreferencesDocAccessFields_updatedAt_Update
+  delete: PayloadPreferencesDocAccessFields_updatedAt_Delete
+}
+
+type PayloadPreferencesDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_createdAt {
+  create: PayloadPreferencesDocAccessFields_createdAt_Create
+  read: PayloadPreferencesDocAccessFields_createdAt_Read
+  update: PayloadPreferencesDocAccessFields_createdAt_Update
+  delete: PayloadPreferencesDocAccessFields_createdAt_Delete
+}
+
+type PayloadPreferencesDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesCreateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesDeleteDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type Navigation {
+  home: Navigation_Home_Relationship
+  items: [Navigation_Items_Relationship!]
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type Navigation_Home_Relationship {
+  relationTo: Navigation_Home_RelationTo
+  value: Navigation_Home
+}
+
+enum Navigation_Home_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+union Navigation_Home = LinkInternal | LinkExternal
+
+type Navigation_Items_Relationship {
+  relationTo: Navigation_Items_RelationTo
+  value: Navigation_Items
+}
+
+enum Navigation_Items_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+union Navigation_Items = LinkInternal | LinkExternal
+
+type navigationDocAccess {
+  fields: NavigationDocAccessFields
+  read: NavigationReadDocAccess
+  update: NavigationUpdateDocAccess
+}
+
+type NavigationDocAccessFields {
+  home: NavigationDocAccessFields_home
+  items: NavigationDocAccessFields_items
+  updatedAt: NavigationDocAccessFields_updatedAt
+  createdAt: NavigationDocAccessFields_createdAt
+}
+
+type NavigationDocAccessFields_home {
+  create: NavigationDocAccessFields_home_Create
+  read: NavigationDocAccessFields_home_Read
+  update: NavigationDocAccessFields_home_Update
+  delete: NavigationDocAccessFields_home_Delete
+}
+
+type NavigationDocAccessFields_home_Create {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_home_Read {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_home_Update {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_home_Delete {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_items {
+  create: NavigationDocAccessFields_items_Create
+  read: NavigationDocAccessFields_items_Read
+  update: NavigationDocAccessFields_items_Update
+  delete: NavigationDocAccessFields_items_Delete
+}
+
+type NavigationDocAccessFields_items_Create {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_items_Read {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_items_Update {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_items_Delete {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_updatedAt {
+  create: NavigationDocAccessFields_updatedAt_Create
+  read: NavigationDocAccessFields_updatedAt_Read
+  update: NavigationDocAccessFields_updatedAt_Update
+  delete: NavigationDocAccessFields_updatedAt_Delete
+}
+
+type NavigationDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_createdAt {
+  create: NavigationDocAccessFields_createdAt_Create
+  read: NavigationDocAccessFields_createdAt_Read
+  update: NavigationDocAccessFields_createdAt_Update
+  delete: NavigationDocAccessFields_createdAt_Delete
+}
+
+type NavigationDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type NavigationDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type NavigationReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type NavigationUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type Footer {
+  home: Footer_Home_Relationship
+  items: [Footer_Items_Relationship!]
+  updatedAt: DateTime
+  createdAt: DateTime
+}
+
+type Footer_Home_Relationship {
+  relationTo: Footer_Home_RelationTo
+  value: Footer_Home
+}
+
+enum Footer_Home_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+union Footer_Home = LinkInternal | LinkExternal
+
+type Footer_Items_Relationship {
+  relationTo: Footer_Items_RelationTo
+  value: Footer_Items
+}
+
+enum Footer_Items_RelationTo {
+  linkInternal
+  linkExternal
+}
+
+union Footer_Items = LinkInternal | LinkExternal
+
+type footerDocAccess {
+  fields: FooterDocAccessFields
+  read: FooterReadDocAccess
+  update: FooterUpdateDocAccess
+}
+
+type FooterDocAccessFields {
+  home: FooterDocAccessFields_home
+  items: FooterDocAccessFields_items
+  updatedAt: FooterDocAccessFields_updatedAt
+  createdAt: FooterDocAccessFields_createdAt
+}
+
+type FooterDocAccessFields_home {
+  create: FooterDocAccessFields_home_Create
+  read: FooterDocAccessFields_home_Read
+  update: FooterDocAccessFields_home_Update
+  delete: FooterDocAccessFields_home_Delete
+}
+
+type FooterDocAccessFields_home_Create {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_home_Read {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_home_Update {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_home_Delete {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_items {
+  create: FooterDocAccessFields_items_Create
+  read: FooterDocAccessFields_items_Read
+  update: FooterDocAccessFields_items_Update
+  delete: FooterDocAccessFields_items_Delete
+}
+
+type FooterDocAccessFields_items_Create {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_items_Read {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_items_Update {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_items_Delete {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_updatedAt {
+  create: FooterDocAccessFields_updatedAt_Create
+  read: FooterDocAccessFields_updatedAt_Read
+  update: FooterDocAccessFields_updatedAt_Update
+  delete: FooterDocAccessFields_updatedAt_Delete
+}
+
+type FooterDocAccessFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_createdAt {
+  create: FooterDocAccessFields_createdAt_Create
+  read: FooterDocAccessFields_createdAt_Read
+  update: FooterDocAccessFields_createdAt_Update
+  delete: FooterDocAccessFields_createdAt_Delete
+}
+
+type FooterDocAccessFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type FooterDocAccessFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type FooterReadDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type FooterUpdateDocAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type Access {
+  canAccessAdmin: Boolean!
+  users: usersAccess
+  media: mediaAccess
+  linkExternal: linkExternalAccess
+  linkInternal: linkInternalAccess
+  page: pageAccess
+  moduleTeaser: moduleTeaserAccess
+  moduleCTA: moduleCTAAccess
+  payload_kv: payload_kvAccess
+  payload_locked_documents: payload_locked_documentsAccess
+  payload_preferences: payload_preferencesAccess
+  navigation: navigationAccess
+  footer: footerAccess
+}
+
+type usersAccess {
+  fields: UsersFields
+  create: UsersCreateAccess
+  read: UsersReadAccess
+  update: UsersUpdateAccess
+  delete: UsersDeleteAccess
+  unlock: UsersUnlockAccess
+}
+
+type UsersFields {
+  internalName: UsersFields_internalName
+  updatedAt: UsersFields_updatedAt
+  createdAt: UsersFields_createdAt
+  email: UsersFields_email
+  sessions: UsersFields_sessions
+}
+
+type UsersFields_internalName {
+  create: UsersFields_internalName_Create
+  read: UsersFields_internalName_Read
+  update: UsersFields_internalName_Update
+  delete: UsersFields_internalName_Delete
+}
+
+type UsersFields_internalName_Create {
+  permission: Boolean!
+}
+
+type UsersFields_internalName_Read {
+  permission: Boolean!
+}
+
+type UsersFields_internalName_Update {
+  permission: Boolean!
+}
+
+type UsersFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_updatedAt {
+  create: UsersFields_updatedAt_Create
+  read: UsersFields_updatedAt_Read
+  update: UsersFields_updatedAt_Update
+  delete: UsersFields_updatedAt_Delete
+}
+
+type UsersFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type UsersFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type UsersFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type UsersFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_createdAt {
+  create: UsersFields_createdAt_Create
+  read: UsersFields_createdAt_Read
+  update: UsersFields_createdAt_Update
+  delete: UsersFields_createdAt_Delete
+}
+
+type UsersFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type UsersFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type UsersFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type UsersFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_email {
+  create: UsersFields_email_Create
+  read: UsersFields_email_Read
+  update: UsersFields_email_Update
+  delete: UsersFields_email_Delete
+}
+
+type UsersFields_email_Create {
+  permission: Boolean!
+}
+
+type UsersFields_email_Read {
+  permission: Boolean!
+}
+
+type UsersFields_email_Update {
+  permission: Boolean!
+}
+
+type UsersFields_email_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_sessions {
+  create: UsersFields_sessions_Create
+  read: UsersFields_sessions_Read
+  update: UsersFields_sessions_Update
+  delete: UsersFields_sessions_Delete
+  fields: UsersFields_sessions_Fields
+}
+
+type UsersFields_sessions_Create {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_Read {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_Update {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_Fields {
+  id: UsersFields_sessions_id
+  createdAt: UsersFields_sessions_createdAt
+  expiresAt: UsersFields_sessions_expiresAt
+}
+
+type UsersFields_sessions_id {
+  create: UsersFields_sessions_id_Create
+  read: UsersFields_sessions_id_Read
+  update: UsersFields_sessions_id_Update
+  delete: UsersFields_sessions_id_Delete
+}
+
+type UsersFields_sessions_id_Create {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_id_Read {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_id_Update {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_id_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_createdAt {
+  create: UsersFields_sessions_createdAt_Create
+  read: UsersFields_sessions_createdAt_Read
+  update: UsersFields_sessions_createdAt_Update
+  delete: UsersFields_sessions_createdAt_Delete
+}
+
+type UsersFields_sessions_createdAt_Create {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_createdAt_Read {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_createdAt_Update {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_createdAt_Delete {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_expiresAt {
+  create: UsersFields_sessions_expiresAt_Create
+  read: UsersFields_sessions_expiresAt_Read
+  update: UsersFields_sessions_expiresAt_Update
+  delete: UsersFields_sessions_expiresAt_Delete
+}
+
+type UsersFields_sessions_expiresAt_Create {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_expiresAt_Read {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_expiresAt_Update {
+  permission: Boolean!
+}
+
+type UsersFields_sessions_expiresAt_Delete {
+  permission: Boolean!
+}
+
+type UsersCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type UsersUnlockAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type mediaAccess {
+  fields: MediaFields
+  create: MediaCreateAccess
+  read: MediaReadAccess
+  update: MediaUpdateAccess
+  delete: MediaDeleteAccess
+}
+
+type MediaFields {
+  internalName: MediaFields_internalName
+  alt: MediaFields_alt
+  copyright: MediaFields_copyright
+  expiration: MediaFields_expiration
+  prefix: MediaFields_prefix
+  _objectKey: MediaFields__objectKey
+  updatedAt: MediaFields_updatedAt
+  createdAt: MediaFields_createdAt
+  url: MediaFields_url
+  thumbnailURL: MediaFields_thumbnailURL
+  filename: MediaFields_filename
+  mimeType: MediaFields_mimeType
+  filesize: MediaFields_filesize
+  width: MediaFields_width
+  height: MediaFields_height
+  focalX: MediaFields_focalX
+  focalY: MediaFields_focalY
+}
+
+type MediaFields_internalName {
+  create: MediaFields_internalName_Create
+  read: MediaFields_internalName_Read
+  update: MediaFields_internalName_Update
+  delete: MediaFields_internalName_Delete
+}
+
+type MediaFields_internalName_Create {
+  permission: Boolean!
+}
+
+type MediaFields_internalName_Read {
+  permission: Boolean!
+}
+
+type MediaFields_internalName_Update {
+  permission: Boolean!
+}
+
+type MediaFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_alt {
+  create: MediaFields_alt_Create
+  read: MediaFields_alt_Read
+  update: MediaFields_alt_Update
+  delete: MediaFields_alt_Delete
+}
+
+type MediaFields_alt_Create {
+  permission: Boolean!
+}
+
+type MediaFields_alt_Read {
+  permission: Boolean!
+}
+
+type MediaFields_alt_Update {
+  permission: Boolean!
+}
+
+type MediaFields_alt_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_copyright {
+  create: MediaFields_copyright_Create
+  read: MediaFields_copyright_Read
+  update: MediaFields_copyright_Update
+  delete: MediaFields_copyright_Delete
+}
+
+type MediaFields_copyright_Create {
+  permission: Boolean!
+}
+
+type MediaFields_copyright_Read {
+  permission: Boolean!
+}
+
+type MediaFields_copyright_Update {
+  permission: Boolean!
+}
+
+type MediaFields_copyright_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_expiration {
+  create: MediaFields_expiration_Create
+  read: MediaFields_expiration_Read
+  update: MediaFields_expiration_Update
+  delete: MediaFields_expiration_Delete
+}
+
+type MediaFields_expiration_Create {
+  permission: Boolean!
+}
+
+type MediaFields_expiration_Read {
+  permission: Boolean!
+}
+
+type MediaFields_expiration_Update {
+  permission: Boolean!
+}
+
+type MediaFields_expiration_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_prefix {
+  create: MediaFields_prefix_Create
+  read: MediaFields_prefix_Read
+  update: MediaFields_prefix_Update
+  delete: MediaFields_prefix_Delete
+}
+
+type MediaFields_prefix_Create {
+  permission: Boolean!
+}
+
+type MediaFields_prefix_Read {
+  permission: Boolean!
+}
+
+type MediaFields_prefix_Update {
+  permission: Boolean!
+}
+
+type MediaFields_prefix_Delete {
+  permission: Boolean!
+}
+
+type MediaFields__objectKey {
+  create: MediaFields__objectKey_Create
+  read: MediaFields__objectKey_Read
+  update: MediaFields__objectKey_Update
+  delete: MediaFields__objectKey_Delete
+}
+
+type MediaFields__objectKey_Create {
+  permission: Boolean!
+}
+
+type MediaFields__objectKey_Read {
+  permission: Boolean!
+}
+
+type MediaFields__objectKey_Update {
+  permission: Boolean!
+}
+
+type MediaFields__objectKey_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_updatedAt {
+  create: MediaFields_updatedAt_Create
+  read: MediaFields_updatedAt_Read
+  update: MediaFields_updatedAt_Update
+  delete: MediaFields_updatedAt_Delete
+}
+
+type MediaFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type MediaFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type MediaFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type MediaFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_createdAt {
+  create: MediaFields_createdAt_Create
+  read: MediaFields_createdAt_Read
+  update: MediaFields_createdAt_Update
+  delete: MediaFields_createdAt_Delete
+}
+
+type MediaFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type MediaFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type MediaFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type MediaFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_url {
+  create: MediaFields_url_Create
+  read: MediaFields_url_Read
+  update: MediaFields_url_Update
+  delete: MediaFields_url_Delete
+}
+
+type MediaFields_url_Create {
+  permission: Boolean!
+}
+
+type MediaFields_url_Read {
+  permission: Boolean!
+}
+
+type MediaFields_url_Update {
+  permission: Boolean!
+}
+
+type MediaFields_url_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_thumbnailURL {
+  create: MediaFields_thumbnailURL_Create
+  read: MediaFields_thumbnailURL_Read
+  update: MediaFields_thumbnailURL_Update
+  delete: MediaFields_thumbnailURL_Delete
+}
+
+type MediaFields_thumbnailURL_Create {
+  permission: Boolean!
+}
+
+type MediaFields_thumbnailURL_Read {
+  permission: Boolean!
+}
+
+type MediaFields_thumbnailURL_Update {
+  permission: Boolean!
+}
+
+type MediaFields_thumbnailURL_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_filename {
+  create: MediaFields_filename_Create
+  read: MediaFields_filename_Read
+  update: MediaFields_filename_Update
+  delete: MediaFields_filename_Delete
+}
+
+type MediaFields_filename_Create {
+  permission: Boolean!
+}
+
+type MediaFields_filename_Read {
+  permission: Boolean!
+}
+
+type MediaFields_filename_Update {
+  permission: Boolean!
+}
+
+type MediaFields_filename_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_mimeType {
+  create: MediaFields_mimeType_Create
+  read: MediaFields_mimeType_Read
+  update: MediaFields_mimeType_Update
+  delete: MediaFields_mimeType_Delete
+}
+
+type MediaFields_mimeType_Create {
+  permission: Boolean!
+}
+
+type MediaFields_mimeType_Read {
+  permission: Boolean!
+}
+
+type MediaFields_mimeType_Update {
+  permission: Boolean!
+}
+
+type MediaFields_mimeType_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_filesize {
+  create: MediaFields_filesize_Create
+  read: MediaFields_filesize_Read
+  update: MediaFields_filesize_Update
+  delete: MediaFields_filesize_Delete
+}
+
+type MediaFields_filesize_Create {
+  permission: Boolean!
+}
+
+type MediaFields_filesize_Read {
+  permission: Boolean!
+}
+
+type MediaFields_filesize_Update {
+  permission: Boolean!
+}
+
+type MediaFields_filesize_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_width {
+  create: MediaFields_width_Create
+  read: MediaFields_width_Read
+  update: MediaFields_width_Update
+  delete: MediaFields_width_Delete
+}
+
+type MediaFields_width_Create {
+  permission: Boolean!
+}
+
+type MediaFields_width_Read {
+  permission: Boolean!
+}
+
+type MediaFields_width_Update {
+  permission: Boolean!
+}
+
+type MediaFields_width_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_height {
+  create: MediaFields_height_Create
+  read: MediaFields_height_Read
+  update: MediaFields_height_Update
+  delete: MediaFields_height_Delete
+}
+
+type MediaFields_height_Create {
+  permission: Boolean!
+}
+
+type MediaFields_height_Read {
+  permission: Boolean!
+}
+
+type MediaFields_height_Update {
+  permission: Boolean!
+}
+
+type MediaFields_height_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_focalX {
+  create: MediaFields_focalX_Create
+  read: MediaFields_focalX_Read
+  update: MediaFields_focalX_Update
+  delete: MediaFields_focalX_Delete
+}
+
+type MediaFields_focalX_Create {
+  permission: Boolean!
+}
+
+type MediaFields_focalX_Read {
+  permission: Boolean!
+}
+
+type MediaFields_focalX_Update {
+  permission: Boolean!
+}
+
+type MediaFields_focalX_Delete {
+  permission: Boolean!
+}
+
+type MediaFields_focalY {
+  create: MediaFields_focalY_Create
+  read: MediaFields_focalY_Read
+  update: MediaFields_focalY_Update
+  delete: MediaFields_focalY_Delete
+}
+
+type MediaFields_focalY_Create {
+  permission: Boolean!
+}
+
+type MediaFields_focalY_Read {
+  permission: Boolean!
+}
+
+type MediaFields_focalY_Update {
+  permission: Boolean!
+}
+
+type MediaFields_focalY_Delete {
+  permission: Boolean!
+}
+
+type MediaCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type MediaDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type linkExternalAccess {
+  fields: LinkExternalFields
+  create: LinkExternalCreateAccess
+  read: LinkExternalReadAccess
+  update: LinkExternalUpdateAccess
+  delete: LinkExternalDeleteAccess
+}
+
+type LinkExternalFields {
+  internalName: LinkExternalFields_internalName
+  label: LinkExternalFields_label
+  href: LinkExternalFields_href
+  inNewTab: LinkExternalFields_inNewTab
+  updatedAt: LinkExternalFields_updatedAt
+  createdAt: LinkExternalFields_createdAt
+}
+
+type LinkExternalFields_internalName {
+  create: LinkExternalFields_internalName_Create
+  read: LinkExternalFields_internalName_Read
+  update: LinkExternalFields_internalName_Update
+  delete: LinkExternalFields_internalName_Delete
+}
+
+type LinkExternalFields_internalName_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_internalName_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_internalName_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalFields_label {
+  create: LinkExternalFields_label_Create
+  read: LinkExternalFields_label_Read
+  update: LinkExternalFields_label_Update
+  delete: LinkExternalFields_label_Delete
+}
+
+type LinkExternalFields_label_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_label_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_label_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_label_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalFields_href {
+  create: LinkExternalFields_href_Create
+  read: LinkExternalFields_href_Read
+  update: LinkExternalFields_href_Update
+  delete: LinkExternalFields_href_Delete
+}
+
+type LinkExternalFields_href_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_href_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_href_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_href_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalFields_inNewTab {
+  create: LinkExternalFields_inNewTab_Create
+  read: LinkExternalFields_inNewTab_Read
+  update: LinkExternalFields_inNewTab_Update
+  delete: LinkExternalFields_inNewTab_Delete
+}
+
+type LinkExternalFields_inNewTab_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_inNewTab_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_inNewTab_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_inNewTab_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalFields_updatedAt {
+  create: LinkExternalFields_updatedAt_Create
+  read: LinkExternalFields_updatedAt_Read
+  update: LinkExternalFields_updatedAt_Update
+  delete: LinkExternalFields_updatedAt_Delete
+}
+
+type LinkExternalFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalFields_createdAt {
+  create: LinkExternalFields_createdAt_Create
+  read: LinkExternalFields_createdAt_Read
+  update: LinkExternalFields_createdAt_Update
+  delete: LinkExternalFields_createdAt_Delete
+}
+
+type LinkExternalFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type LinkExternalFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type LinkExternalFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type LinkExternalFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type LinkExternalCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkExternalDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type linkInternalAccess {
+  fields: LinkInternalFields
+  create: LinkInternalCreateAccess
+  read: LinkInternalReadAccess
+  update: LinkInternalUpdateAccess
+  delete: LinkInternalDeleteAccess
+}
+
+type LinkInternalFields {
+  internalName: LinkInternalFields_internalName
+  label: LinkInternalFields_label
+  page: LinkInternalFields_page
+  inNewTab: LinkInternalFields_inNewTab
+  updatedAt: LinkInternalFields_updatedAt
+  createdAt: LinkInternalFields_createdAt
+}
+
+type LinkInternalFields_internalName {
+  create: LinkInternalFields_internalName_Create
+  read: LinkInternalFields_internalName_Read
+  update: LinkInternalFields_internalName_Update
+  delete: LinkInternalFields_internalName_Delete
+}
+
+type LinkInternalFields_internalName_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_internalName_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_internalName_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalFields_label {
+  create: LinkInternalFields_label_Create
+  read: LinkInternalFields_label_Read
+  update: LinkInternalFields_label_Update
+  delete: LinkInternalFields_label_Delete
+}
+
+type LinkInternalFields_label_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_label_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_label_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_label_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalFields_page {
+  create: LinkInternalFields_page_Create
+  read: LinkInternalFields_page_Read
+  update: LinkInternalFields_page_Update
+  delete: LinkInternalFields_page_Delete
+}
+
+type LinkInternalFields_page_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_page_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_page_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_page_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalFields_inNewTab {
+  create: LinkInternalFields_inNewTab_Create
+  read: LinkInternalFields_inNewTab_Read
+  update: LinkInternalFields_inNewTab_Update
+  delete: LinkInternalFields_inNewTab_Delete
+}
+
+type LinkInternalFields_inNewTab_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_inNewTab_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_inNewTab_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_inNewTab_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalFields_updatedAt {
+  create: LinkInternalFields_updatedAt_Create
+  read: LinkInternalFields_updatedAt_Read
+  update: LinkInternalFields_updatedAt_Update
+  delete: LinkInternalFields_updatedAt_Delete
+}
+
+type LinkInternalFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalFields_createdAt {
+  create: LinkInternalFields_createdAt_Create
+  read: LinkInternalFields_createdAt_Read
+  update: LinkInternalFields_createdAt_Update
+  delete: LinkInternalFields_createdAt_Delete
+}
+
+type LinkInternalFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type LinkInternalFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type LinkInternalFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type LinkInternalFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type LinkInternalCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type LinkInternalDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type pageAccess {
+  fields: PageFields
+  create: PageCreateAccess
+  read: PageReadAccess
+  update: PageUpdateAccess
+  delete: PageDeleteAccess
+}
+
+type PageFields {
+  internalName: PageFields_internalName
+  slug: PageFields_slug
+  content: PageFields_content
+  seoTitle: PageFields_seoTitle
+  seoDescription: PageFields_seoDescription
+  seoIndex: PageFields_seoIndex
+  seoFollow: PageFields_seoFollow
+  updatedAt: PageFields_updatedAt
+  createdAt: PageFields_createdAt
+}
+
+type PageFields_internalName {
+  create: PageFields_internalName_Create
+  read: PageFields_internalName_Read
+  update: PageFields_internalName_Update
+  delete: PageFields_internalName_Delete
+}
+
+type PageFields_internalName_Create {
+  permission: Boolean!
+}
+
+type PageFields_internalName_Read {
+  permission: Boolean!
+}
+
+type PageFields_internalName_Update {
+  permission: Boolean!
+}
+
+type PageFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type PageFields_slug {
+  create: PageFields_slug_Create
+  read: PageFields_slug_Read
+  update: PageFields_slug_Update
+  delete: PageFields_slug_Delete
+}
+
+type PageFields_slug_Create {
+  permission: Boolean!
+}
+
+type PageFields_slug_Read {
+  permission: Boolean!
+}
+
+type PageFields_slug_Update {
+  permission: Boolean!
+}
+
+type PageFields_slug_Delete {
+  permission: Boolean!
+}
+
+type PageFields_content {
+  create: PageFields_content_Create
+  read: PageFields_content_Read
+  update: PageFields_content_Update
+  delete: PageFields_content_Delete
+}
+
+type PageFields_content_Create {
+  permission: Boolean!
+}
+
+type PageFields_content_Read {
+  permission: Boolean!
+}
+
+type PageFields_content_Update {
+  permission: Boolean!
+}
+
+type PageFields_content_Delete {
+  permission: Boolean!
+}
+
+type PageFields_seoTitle {
+  create: PageFields_seoTitle_Create
+  read: PageFields_seoTitle_Read
+  update: PageFields_seoTitle_Update
+  delete: PageFields_seoTitle_Delete
+}
+
+type PageFields_seoTitle_Create {
+  permission: Boolean!
+}
+
+type PageFields_seoTitle_Read {
+  permission: Boolean!
+}
+
+type PageFields_seoTitle_Update {
+  permission: Boolean!
+}
+
+type PageFields_seoTitle_Delete {
+  permission: Boolean!
+}
+
+type PageFields_seoDescription {
+  create: PageFields_seoDescription_Create
+  read: PageFields_seoDescription_Read
+  update: PageFields_seoDescription_Update
+  delete: PageFields_seoDescription_Delete
+}
+
+type PageFields_seoDescription_Create {
+  permission: Boolean!
+}
+
+type PageFields_seoDescription_Read {
+  permission: Boolean!
+}
+
+type PageFields_seoDescription_Update {
+  permission: Boolean!
+}
+
+type PageFields_seoDescription_Delete {
+  permission: Boolean!
+}
+
+type PageFields_seoIndex {
+  create: PageFields_seoIndex_Create
+  read: PageFields_seoIndex_Read
+  update: PageFields_seoIndex_Update
+  delete: PageFields_seoIndex_Delete
+}
+
+type PageFields_seoIndex_Create {
+  permission: Boolean!
+}
+
+type PageFields_seoIndex_Read {
+  permission: Boolean!
+}
+
+type PageFields_seoIndex_Update {
+  permission: Boolean!
+}
+
+type PageFields_seoIndex_Delete {
+  permission: Boolean!
+}
+
+type PageFields_seoFollow {
+  create: PageFields_seoFollow_Create
+  read: PageFields_seoFollow_Read
+  update: PageFields_seoFollow_Update
+  delete: PageFields_seoFollow_Delete
+}
+
+type PageFields_seoFollow_Create {
+  permission: Boolean!
+}
+
+type PageFields_seoFollow_Read {
+  permission: Boolean!
+}
+
+type PageFields_seoFollow_Update {
+  permission: Boolean!
+}
+
+type PageFields_seoFollow_Delete {
+  permission: Boolean!
+}
+
+type PageFields_updatedAt {
+  create: PageFields_updatedAt_Create
+  read: PageFields_updatedAt_Read
+  update: PageFields_updatedAt_Update
+  delete: PageFields_updatedAt_Delete
+}
+
+type PageFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PageFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PageFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PageFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PageFields_createdAt {
+  create: PageFields_createdAt_Create
+  read: PageFields_createdAt_Read
+  update: PageFields_createdAt_Update
+  delete: PageFields_createdAt_Delete
+}
+
+type PageFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PageFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PageFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PageFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PageCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PageDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type moduleTeaserAccess {
+  fields: ModuleTeaserFields
+  create: ModuleTeaserCreateAccess
+  read: ModuleTeaserReadAccess
+  update: ModuleTeaserUpdateAccess
+  delete: ModuleTeaserDeleteAccess
+}
+
+type ModuleTeaserFields {
+  internalName: ModuleTeaserFields_internalName
+  headline: ModuleTeaserFields_headline
+  description: ModuleTeaserFields_description
+  media: ModuleTeaserFields_media
+  updatedAt: ModuleTeaserFields_updatedAt
+  createdAt: ModuleTeaserFields_createdAt
+}
+
+type ModuleTeaserFields_internalName {
+  create: ModuleTeaserFields_internalName_Create
+  read: ModuleTeaserFields_internalName_Read
+  update: ModuleTeaserFields_internalName_Update
+  delete: ModuleTeaserFields_internalName_Delete
+}
+
+type ModuleTeaserFields_internalName_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_internalName_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_internalName_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_headline {
+  create: ModuleTeaserFields_headline_Create
+  read: ModuleTeaserFields_headline_Read
+  update: ModuleTeaserFields_headline_Update
+  delete: ModuleTeaserFields_headline_Delete
+}
+
+type ModuleTeaserFields_headline_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_headline_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_headline_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_headline_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_description {
+  create: ModuleTeaserFields_description_Create
+  read: ModuleTeaserFields_description_Read
+  update: ModuleTeaserFields_description_Update
+  delete: ModuleTeaserFields_description_Delete
+}
+
+type ModuleTeaserFields_description_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_description_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_description_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_description_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_media {
+  create: ModuleTeaserFields_media_Create
+  read: ModuleTeaserFields_media_Read
+  update: ModuleTeaserFields_media_Update
+  delete: ModuleTeaserFields_media_Delete
+}
+
+type ModuleTeaserFields_media_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_media_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_media_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_media_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_updatedAt {
+  create: ModuleTeaserFields_updatedAt_Create
+  read: ModuleTeaserFields_updatedAt_Read
+  update: ModuleTeaserFields_updatedAt_Update
+  delete: ModuleTeaserFields_updatedAt_Delete
+}
+
+type ModuleTeaserFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_createdAt {
+  create: ModuleTeaserFields_createdAt_Create
+  read: ModuleTeaserFields_createdAt_Read
+  update: ModuleTeaserFields_createdAt_Update
+  delete: ModuleTeaserFields_createdAt_Delete
+}
+
+type ModuleTeaserFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type ModuleTeaserFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleTeaserCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleTeaserDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type moduleCTAAccess {
+  fields: ModuleCTAFields
+  create: ModuleCTACreateAccess
+  read: ModuleCTAReadAccess
+  update: ModuleCTAUpdateAccess
+  delete: ModuleCTADeleteAccess
+}
+
+type ModuleCTAFields {
+  internalName: ModuleCTAFields_internalName
+  headline: ModuleCTAFields_headline
+  description: ModuleCTAFields_description
+  cta: ModuleCTAFields_cta
+  updatedAt: ModuleCTAFields_updatedAt
+  createdAt: ModuleCTAFields_createdAt
+}
+
+type ModuleCTAFields_internalName {
+  create: ModuleCTAFields_internalName_Create
+  read: ModuleCTAFields_internalName_Read
+  update: ModuleCTAFields_internalName_Update
+  delete: ModuleCTAFields_internalName_Delete
+}
+
+type ModuleCTAFields_internalName_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_internalName_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_internalName_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_internalName_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_headline {
+  create: ModuleCTAFields_headline_Create
+  read: ModuleCTAFields_headline_Read
+  update: ModuleCTAFields_headline_Update
+  delete: ModuleCTAFields_headline_Delete
+}
+
+type ModuleCTAFields_headline_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_headline_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_headline_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_headline_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_description {
+  create: ModuleCTAFields_description_Create
+  read: ModuleCTAFields_description_Read
+  update: ModuleCTAFields_description_Update
+  delete: ModuleCTAFields_description_Delete
+}
+
+type ModuleCTAFields_description_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_description_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_description_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_description_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_cta {
+  create: ModuleCTAFields_cta_Create
+  read: ModuleCTAFields_cta_Read
+  update: ModuleCTAFields_cta_Update
+  delete: ModuleCTAFields_cta_Delete
+}
+
+type ModuleCTAFields_cta_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_cta_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_cta_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_cta_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_updatedAt {
+  create: ModuleCTAFields_updatedAt_Create
+  read: ModuleCTAFields_updatedAt_Read
+  update: ModuleCTAFields_updatedAt_Update
+  delete: ModuleCTAFields_updatedAt_Delete
+}
+
+type ModuleCTAFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_createdAt {
+  create: ModuleCTAFields_createdAt_Create
+  read: ModuleCTAFields_createdAt_Read
+  update: ModuleCTAFields_createdAt_Update
+  delete: ModuleCTAFields_createdAt_Delete
+}
+
+type ModuleCTAFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type ModuleCTAFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type ModuleCTACreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTAReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTAUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type ModuleCTADeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type payload_kvAccess {
+  fields: PayloadKvFields
+  create: PayloadKvCreateAccess
+  read: PayloadKvReadAccess
+  update: PayloadKvUpdateAccess
+  delete: PayloadKvDeleteAccess
+}
+
+type PayloadKvFields {
+  key: PayloadKvFields_key
+  data: PayloadKvFields_data
+}
+
+type PayloadKvFields_key {
+  create: PayloadKvFields_key_Create
+  read: PayloadKvFields_key_Read
+  update: PayloadKvFields_key_Update
+  delete: PayloadKvFields_key_Delete
+}
+
+type PayloadKvFields_key_Create {
+  permission: Boolean!
+}
+
+type PayloadKvFields_key_Read {
+  permission: Boolean!
+}
+
+type PayloadKvFields_key_Update {
+  permission: Boolean!
+}
+
+type PayloadKvFields_key_Delete {
+  permission: Boolean!
+}
+
+type PayloadKvFields_data {
+  create: PayloadKvFields_data_Create
+  read: PayloadKvFields_data_Read
+  update: PayloadKvFields_data_Update
+  delete: PayloadKvFields_data_Delete
+}
+
+type PayloadKvFields_data_Create {
+  permission: Boolean!
+}
+
+type PayloadKvFields_data_Read {
+  permission: Boolean!
+}
+
+type PayloadKvFields_data_Update {
+  permission: Boolean!
+}
+
+type PayloadKvFields_data_Delete {
+  permission: Boolean!
+}
+
+type PayloadKvCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadKvDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type payload_locked_documentsAccess {
+  fields: PayloadLockedDocumentsFields
+  create: PayloadLockedDocumentsCreateAccess
+  read: PayloadLockedDocumentsReadAccess
+  update: PayloadLockedDocumentsUpdateAccess
+  delete: PayloadLockedDocumentsDeleteAccess
+}
+
+type PayloadLockedDocumentsFields {
+  document: PayloadLockedDocumentsFields_document
+  globalSlug: PayloadLockedDocumentsFields_globalSlug
+  user: PayloadLockedDocumentsFields_user
+  updatedAt: PayloadLockedDocumentsFields_updatedAt
+  createdAt: PayloadLockedDocumentsFields_createdAt
+}
+
+type PayloadLockedDocumentsFields_document {
+  create: PayloadLockedDocumentsFields_document_Create
+  read: PayloadLockedDocumentsFields_document_Read
+  update: PayloadLockedDocumentsFields_document_Update
+  delete: PayloadLockedDocumentsFields_document_Delete
+}
+
+type PayloadLockedDocumentsFields_document_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_document_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_document_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_document_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_globalSlug {
+  create: PayloadLockedDocumentsFields_globalSlug_Create
+  read: PayloadLockedDocumentsFields_globalSlug_Read
+  update: PayloadLockedDocumentsFields_globalSlug_Update
+  delete: PayloadLockedDocumentsFields_globalSlug_Delete
+}
+
+type PayloadLockedDocumentsFields_globalSlug_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_globalSlug_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_globalSlug_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_globalSlug_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_user {
+  create: PayloadLockedDocumentsFields_user_Create
+  read: PayloadLockedDocumentsFields_user_Read
+  update: PayloadLockedDocumentsFields_user_Update
+  delete: PayloadLockedDocumentsFields_user_Delete
+}
+
+type PayloadLockedDocumentsFields_user_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_user_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_user_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_user_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_updatedAt {
+  create: PayloadLockedDocumentsFields_updatedAt_Create
+  read: PayloadLockedDocumentsFields_updatedAt_Read
+  update: PayloadLockedDocumentsFields_updatedAt_Update
+  delete: PayloadLockedDocumentsFields_updatedAt_Delete
+}
+
+type PayloadLockedDocumentsFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_createdAt {
+  create: PayloadLockedDocumentsFields_createdAt_Create
+  read: PayloadLockedDocumentsFields_createdAt_Read
+  update: PayloadLockedDocumentsFields_createdAt_Update
+  delete: PayloadLockedDocumentsFields_createdAt_Delete
+}
+
+type PayloadLockedDocumentsFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadLockedDocumentsCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadLockedDocumentsDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type payload_preferencesAccess {
+  fields: PayloadPreferencesFields
+  create: PayloadPreferencesCreateAccess
+  read: PayloadPreferencesReadAccess
+  update: PayloadPreferencesUpdateAccess
+  delete: PayloadPreferencesDeleteAccess
+}
+
+type PayloadPreferencesFields {
+  user: PayloadPreferencesFields_user
+  key: PayloadPreferencesFields_key
+  value: PayloadPreferencesFields_value
+  updatedAt: PayloadPreferencesFields_updatedAt
+  createdAt: PayloadPreferencesFields_createdAt
+}
+
+type PayloadPreferencesFields_user {
+  create: PayloadPreferencesFields_user_Create
+  read: PayloadPreferencesFields_user_Read
+  update: PayloadPreferencesFields_user_Update
+  delete: PayloadPreferencesFields_user_Delete
+}
+
+type PayloadPreferencesFields_user_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_user_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_user_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_user_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_key {
+  create: PayloadPreferencesFields_key_Create
+  read: PayloadPreferencesFields_key_Read
+  update: PayloadPreferencesFields_key_Update
+  delete: PayloadPreferencesFields_key_Delete
+}
+
+type PayloadPreferencesFields_key_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_key_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_key_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_key_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_value {
+  create: PayloadPreferencesFields_value_Create
+  read: PayloadPreferencesFields_value_Read
+  update: PayloadPreferencesFields_value_Update
+  delete: PayloadPreferencesFields_value_Delete
+}
+
+type PayloadPreferencesFields_value_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_value_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_value_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_value_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_updatedAt {
+  create: PayloadPreferencesFields_updatedAt_Create
+  read: PayloadPreferencesFields_updatedAt_Read
+  update: PayloadPreferencesFields_updatedAt_Update
+  delete: PayloadPreferencesFields_updatedAt_Delete
+}
+
+type PayloadPreferencesFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_createdAt {
+  create: PayloadPreferencesFields_createdAt_Create
+  read: PayloadPreferencesFields_createdAt_Read
+  update: PayloadPreferencesFields_createdAt_Update
+  delete: PayloadPreferencesFields_createdAt_Delete
+}
+
+type PayloadPreferencesFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type PayloadPreferencesFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type PayloadPreferencesCreateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type PayloadPreferencesDeleteAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type navigationAccess {
+  fields: NavigationFields
+  read: NavigationReadAccess
+  update: NavigationUpdateAccess
+}
+
+type NavigationFields {
+  home: NavigationFields_home
+  items: NavigationFields_items
+  updatedAt: NavigationFields_updatedAt
+  createdAt: NavigationFields_createdAt
+}
+
+type NavigationFields_home {
+  create: NavigationFields_home_Create
+  read: NavigationFields_home_Read
+  update: NavigationFields_home_Update
+  delete: NavigationFields_home_Delete
+}
+
+type NavigationFields_home_Create {
+  permission: Boolean!
+}
+
+type NavigationFields_home_Read {
+  permission: Boolean!
+}
+
+type NavigationFields_home_Update {
+  permission: Boolean!
+}
+
+type NavigationFields_home_Delete {
+  permission: Boolean!
+}
+
+type NavigationFields_items {
+  create: NavigationFields_items_Create
+  read: NavigationFields_items_Read
+  update: NavigationFields_items_Update
+  delete: NavigationFields_items_Delete
+}
+
+type NavigationFields_items_Create {
+  permission: Boolean!
+}
+
+type NavigationFields_items_Read {
+  permission: Boolean!
+}
+
+type NavigationFields_items_Update {
+  permission: Boolean!
+}
+
+type NavigationFields_items_Delete {
+  permission: Boolean!
+}
+
+type NavigationFields_updatedAt {
+  create: NavigationFields_updatedAt_Create
+  read: NavigationFields_updatedAt_Read
+  update: NavigationFields_updatedAt_Update
+  delete: NavigationFields_updatedAt_Delete
+}
+
+type NavigationFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type NavigationFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type NavigationFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type NavigationFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type NavigationFields_createdAt {
+  create: NavigationFields_createdAt_Create
+  read: NavigationFields_createdAt_Read
+  update: NavigationFields_createdAt_Update
+  delete: NavigationFields_createdAt_Delete
+}
+
+type NavigationFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type NavigationFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type NavigationFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type NavigationFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type NavigationReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type NavigationUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type footerAccess {
+  fields: FooterFields
+  read: FooterReadAccess
+  update: FooterUpdateAccess
+}
+
+type FooterFields {
+  home: FooterFields_home
+  items: FooterFields_items
+  updatedAt: FooterFields_updatedAt
+  createdAt: FooterFields_createdAt
+}
+
+type FooterFields_home {
+  create: FooterFields_home_Create
+  read: FooterFields_home_Read
+  update: FooterFields_home_Update
+  delete: FooterFields_home_Delete
+}
+
+type FooterFields_home_Create {
+  permission: Boolean!
+}
+
+type FooterFields_home_Read {
+  permission: Boolean!
+}
+
+type FooterFields_home_Update {
+  permission: Boolean!
+}
+
+type FooterFields_home_Delete {
+  permission: Boolean!
+}
+
+type FooterFields_items {
+  create: FooterFields_items_Create
+  read: FooterFields_items_Read
+  update: FooterFields_items_Update
+  delete: FooterFields_items_Delete
+}
+
+type FooterFields_items_Create {
+  permission: Boolean!
+}
+
+type FooterFields_items_Read {
+  permission: Boolean!
+}
+
+type FooterFields_items_Update {
+  permission: Boolean!
+}
+
+type FooterFields_items_Delete {
+  permission: Boolean!
+}
+
+type FooterFields_updatedAt {
+  create: FooterFields_updatedAt_Create
+  read: FooterFields_updatedAt_Read
+  update: FooterFields_updatedAt_Update
+  delete: FooterFields_updatedAt_Delete
+}
+
+type FooterFields_updatedAt_Create {
+  permission: Boolean!
+}
+
+type FooterFields_updatedAt_Read {
+  permission: Boolean!
+}
+
+type FooterFields_updatedAt_Update {
+  permission: Boolean!
+}
+
+type FooterFields_updatedAt_Delete {
+  permission: Boolean!
+}
+
+type FooterFields_createdAt {
+  create: FooterFields_createdAt_Create
+  read: FooterFields_createdAt_Read
+  update: FooterFields_createdAt_Update
+  delete: FooterFields_createdAt_Delete
+}
+
+type FooterFields_createdAt_Create {
+  permission: Boolean!
+}
+
+type FooterFields_createdAt_Read {
+  permission: Boolean!
+}
+
+type FooterFields_createdAt_Update {
+  permission: Boolean!
+}
+
+type FooterFields_createdAt_Delete {
+  permission: Boolean!
+}
+
+type FooterReadAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type FooterUpdateAccess {
+  permission: Boolean!
+  where: JSONObject
+}
+
+type Mutation {
+  createUser(data: mutationUserInput!, draft: Boolean): User
+  updateUser(id: Int!, autosave: Boolean, data: mutationUserUpdateInput!, draft: Boolean, trash: Boolean): User
+  deleteUser(id: Int!, trash: Boolean): User
+  refreshTokenUser: usersRefreshedUser
+  logoutUser(allSessions: Boolean): String
+  unlockUser(email: String!): Boolean!
+  loginUser(email: String!, password: String): usersLoginResult
+  forgotPasswordUser(email: String!): Boolean!
+  resetPasswordUser(password: String, token: String): usersResetPassword
+  verifyEmailUser(token: String): Boolean
+  createMedia(data: mutationMediaInput!, draft: Boolean): Media
+  updateMedia(id: Int!, autosave: Boolean, data: mutationMediaUpdateInput!, draft: Boolean, trash: Boolean): Media
+  deleteMedia(id: Int!, trash: Boolean): Media
+  duplicateMedia(id: Int!, data: mutationMediaInput!): Media
+  createLinkExternal(data: mutationLinkExternalInput!, draft: Boolean): LinkExternal
+  updateLinkExternal(id: Int!, autosave: Boolean, data: mutationLinkExternalUpdateInput!, draft: Boolean, trash: Boolean): LinkExternal
+  deleteLinkExternal(id: Int!, trash: Boolean): LinkExternal
+  duplicateLinkExternal(id: Int!, data: mutationLinkExternalInput!): LinkExternal
+  createLinkInternal(data: mutationLinkInternalInput!, draft: Boolean): LinkInternal
+  updateLinkInternal(id: Int!, autosave: Boolean, data: mutationLinkInternalUpdateInput!, draft: Boolean, trash: Boolean): LinkInternal
+  deleteLinkInternal(id: Int!, trash: Boolean): LinkInternal
+  duplicateLinkInternal(id: Int!, data: mutationLinkInternalInput!): LinkInternal
+  createPage(data: mutationPageInput!, draft: Boolean): Page
+  updatePage(id: Int!, autosave: Boolean, data: mutationPageUpdateInput!, draft: Boolean, trash: Boolean): Page
+  deletePage(id: Int!, trash: Boolean): Page
+  duplicatePage(id: Int!, data: mutationPageInput!): Page
+  createModuleTeaser(data: mutationModuleTeaserInput!, draft: Boolean): ModuleTeaser
+  updateModuleTeaser(id: Int!, autosave: Boolean, data: mutationModuleTeaserUpdateInput!, draft: Boolean, trash: Boolean): ModuleTeaser
+  deleteModuleTeaser(id: Int!, trash: Boolean): ModuleTeaser
+  duplicateModuleTeaser(id: Int!, data: mutationModuleTeaserInput!): ModuleTeaser
+  createModuleCTA(data: mutationModuleCTAInput!, draft: Boolean): ModuleCTA
+  updateModuleCTA(id: Int!, autosave: Boolean, data: mutationModuleCTAUpdateInput!, draft: Boolean, trash: Boolean): ModuleCTA
+  deleteModuleCTA(id: Int!, trash: Boolean): ModuleCTA
+  duplicateModuleCTA(id: Int!, data: mutationModuleCTAInput!): ModuleCTA
+  createPayloadKv(data: mutationPayloadKvInput!, draft: Boolean): PayloadKv
+  updatePayloadKv(id: Int!, autosave: Boolean, data: mutationPayloadKvUpdateInput!, draft: Boolean, trash: Boolean): PayloadKv
+  deletePayloadKv(id: Int!, trash: Boolean): PayloadKv
+  duplicatePayloadKv(id: Int!, data: mutationPayloadKvInput!): PayloadKv
+  createPayloadLockedDocument(data: mutationPayloadLockedDocumentInput!, draft: Boolean): PayloadLockedDocument
+  updatePayloadLockedDocument(id: Int!, autosave: Boolean, data: mutationPayloadLockedDocumentUpdateInput!, draft: Boolean, trash: Boolean): PayloadLockedDocument
+  deletePayloadLockedDocument(id: Int!, trash: Boolean): PayloadLockedDocument
+  duplicatePayloadLockedDocument(id: Int!, data: mutationPayloadLockedDocumentInput!): PayloadLockedDocument
+  createPayloadPreference(data: mutationPayloadPreferenceInput!, draft: Boolean): PayloadPreference
+  updatePayloadPreference(id: Int!, autosave: Boolean, data: mutationPayloadPreferenceUpdateInput!, draft: Boolean, trash: Boolean): PayloadPreference
+  deletePayloadPreference(id: Int!, trash: Boolean): PayloadPreference
+  duplicatePayloadPreference(id: Int!, data: mutationPayloadPreferenceInput!): PayloadPreference
+  updateNavigation(data: mutationNavigationInput!, draft: Boolean): Navigation
+  updateFooter(data: mutationFooterInput!, draft: Boolean): Footer
+}
+
+input mutationUserInput {
+  internalName: String
+  updatedAt: String
+  createdAt: String
+  email: String!
+  resetPasswordToken: String
+  resetPasswordExpiration: String
+  salt: String
+  hash: String
+  resetPasswordRequestedAt: String
+  loginAttempts: Float
+  lockUntil: String
+  sessions: [mutationUser_SessionsInput]
+  password: String!
+}
+
+input mutationUser_SessionsInput {
+  id: String!
+  createdAt: String
+  expiresAt: String!
+}
+
+input mutationUserUpdateInput {
+  internalName: String
+  updatedAt: String
+  createdAt: String
+  email: String
+  resetPasswordToken: String
+  resetPasswordExpiration: String
+  salt: String
+  hash: String
+  resetPasswordRequestedAt: String
+  loginAttempts: Float
+  lockUntil: String
+  sessions: [mutationUserUpdate_SessionsInput]
+  password: String
+}
+
+input mutationUserUpdate_SessionsInput {
+  id: String!
+  createdAt: String
+  expiresAt: String!
+}
+
+type usersRefreshedUser {
+  exp: Int
+  refreshedToken: String
+  strategy: String
+  user: usersJWT
+}
+
+type usersJWT {
+  email: EmailAddress!
+  collection: String!
+}
+
+type usersLoginResult {
+  exp: Int
+  token: String
+  user: User
+}
+
+type usersResetPassword {
+  token: String
+  user: User
+}
+
+input mutationMediaInput {
+  internalName: String
+  alt: String!
+  copyright: String
+  expiration: String
+  prefix: String
+  _objectKey: String
+  updatedAt: String
+  createdAt: String
+  url: String
+  thumbnailURL: String
+  filename: String
+  mimeType: String
+  filesize: Float
+  width: Float
+  height: Float
+  focalX: Float
+  focalY: Float
+}
+
+input mutationMediaUpdateInput {
+  internalName: String
+  alt: String
+  copyright: String
+  expiration: String
+  prefix: String
+  _objectKey: String
+  updatedAt: String
+  createdAt: String
+  url: String
+  thumbnailURL: String
+  filename: String
+  mimeType: String
+  filesize: Float
+  width: Float
+  height: Float
+  focalX: Float
+  focalY: Float
+}
+
+input mutationLinkExternalInput {
+  internalName: String
+  label: String!
+  href: String!
+  inNewTab: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationLinkExternalUpdateInput {
+  internalName: String
+  label: String
+  href: String
+  inNewTab: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationLinkInternalInput {
+  internalName: String
+  label: String!
+  page: Int
+  inNewTab: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationLinkInternalUpdateInput {
+  internalName: String
+  label: String
+  page: Int
+  inNewTab: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationPageInput {
+  internalName: String
+  slug: String!
+  content: JSON
+  seoTitle: String
+  seoDescription: String
+  seoIndex: Boolean
+  seoFollow: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationPageUpdateInput {
+  internalName: String
+  slug: String
+  content: JSON
+  seoTitle: String
+  seoDescription: String
+  seoIndex: Boolean
+  seoFollow: Boolean
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationModuleTeaserInput {
+  internalName: String
+  headline: String!
+  description: JSON!
+  media: Int
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationModuleTeaserUpdateInput {
+  internalName: String
+  headline: String
+  description: JSON
+  media: Int
+  updatedAt: String
+  createdAt: String
+}
+
+input mutationModuleCTAInput {
+  internalName: String
+  headline: String!
+  description: JSON!
+  cta: ModuleCTA_CtaRelationshipInput
+  updatedAt: String
+  createdAt: String
+}
+
+input ModuleCTA_CtaRelationshipInput {
+  relationTo: ModuleCTA_CtaRelationshipInputRelationTo
+  value: JSON
+}
+
+enum ModuleCTA_CtaRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}
+
+input mutationModuleCTAUpdateInput {
+  internalName: String
+  headline: String
+  description: JSON
+  cta: ModuleCTAUpdate_CtaRelationshipInput
+  updatedAt: String
+  createdAt: String
+}
+
+input ModuleCTAUpdate_CtaRelationshipInput {
+  relationTo: ModuleCTAUpdate_CtaRelationshipInputRelationTo
+  value: JSON
+}
+
+enum ModuleCTAUpdate_CtaRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}
+
+input mutationPayloadKvInput {
+  key: String!
+  data: JSON!
+}
+
+input mutationPayloadKvUpdateInput {
+  key: String
+  data: JSON
+}
+
+input mutationPayloadLockedDocumentInput {
+  document: PayloadLockedDocument_DocumentRelationshipInput
+  globalSlug: String
+  user: PayloadLockedDocument_UserRelationshipInput
+  updatedAt: String
+  createdAt: String
+}
+
+input PayloadLockedDocument_DocumentRelationshipInput {
+  relationTo: PayloadLockedDocument_DocumentRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
+  users
+  media
+  linkExternal
+  linkInternal
+  page
+  moduleTeaser
+  moduleCTA
+}
+
+input PayloadLockedDocument_UserRelationshipInput {
+  relationTo: PayloadLockedDocument_UserRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocument_UserRelationshipInputRelationTo {
+  users
+}
+
+input mutationPayloadLockedDocumentUpdateInput {
+  document: PayloadLockedDocumentUpdate_DocumentRelationshipInput
+  globalSlug: String
+  user: PayloadLockedDocumentUpdate_UserRelationshipInput
+  updatedAt: String
+  createdAt: String
+}
+
+input PayloadLockedDocumentUpdate_DocumentRelationshipInput {
+  relationTo: PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo {
+  users
+  media
+  linkExternal
+  linkInternal
+  page
+  moduleTeaser
+  moduleCTA
+}
+
+input PayloadLockedDocumentUpdate_UserRelationshipInput {
+  relationTo: PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo {
+  users
+}
+
+input mutationPayloadPreferenceInput {
+  user: PayloadPreference_UserRelationshipInput
+  key: String
+  value: JSON
+  updatedAt: String
+  createdAt: String
+}
+
+input PayloadPreference_UserRelationshipInput {
+  relationTo: PayloadPreference_UserRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadPreference_UserRelationshipInputRelationTo {
+  users
+}
+
+input mutationPayloadPreferenceUpdateInput {
+  user: PayloadPreferenceUpdate_UserRelationshipInput
+  key: String
+  value: JSON
+  updatedAt: String
+  createdAt: String
+}
+
+input PayloadPreferenceUpdate_UserRelationshipInput {
+  relationTo: PayloadPreferenceUpdate_UserRelationshipInputRelationTo
+  value: JSON
+}
+
+enum PayloadPreferenceUpdate_UserRelationshipInputRelationTo {
+  users
+}
+
+input mutationNavigationInput {
+  home: Navigation_HomeRelationshipInput
+  items: [Navigation_ItemsRelationshipInput]
+  updatedAt: String
+  createdAt: String
+}
+
+input Navigation_HomeRelationshipInput {
+  relationTo: Navigation_HomeRelationshipInputRelationTo
+  value: JSON
+}
+
+enum Navigation_HomeRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}
+
+input Navigation_ItemsRelationshipInput {
+  relationTo: Navigation_ItemsRelationshipInputRelationTo
+  value: JSON
+}
+
+enum Navigation_ItemsRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}
+
+input mutationFooterInput {
+  home: Footer_HomeRelationshipInput
+  items: [Footer_ItemsRelationshipInput]
+  updatedAt: String
+  createdAt: String
+}
+
+input Footer_HomeRelationshipInput {
+  relationTo: Footer_HomeRelationshipInputRelationTo
+  value: JSON
+}
+
+enum Footer_HomeRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}
+
+input Footer_ItemsRelationshipInput {
+  relationTo: Footer_ItemsRelationshipInputRelationTo
+  value: JSON
+}
+
+enum Footer_ItemsRelationshipInputRelationTo {
+  linkInternal
+  linkExternal
+}

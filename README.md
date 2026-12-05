@@ -18,6 +18,8 @@ Next.js reads `POSTGRES_URL` and `BLOB_READ_WRITE_TOKEN` from `.env.local`. The 
 
 For standalone local development, set `POSTGRES_URL` in `.env` to your own Postgres database and omit the Vercel env pull. Run `pnpm payload migrate` to initialize that database. When `BLOB_READ_WRITE_TOKEN` is unset, Payload stores uploads locally.
 
+After changing the Payload GraphQL schema, run `pnpm generate:graphql` to refresh `schema.graphql` and `src/graphql-env.d.ts`. For gql.tada completion in VS Code, select **TypeScript: Select TypeScript Version** and choose **Use Workspace Version**.
+
 ## Deployment
 
 The Vercel project uses Neon for Postgres and Vercel Blob for the `media` collection. Vercel supplies the storage credentials and `PAYLOAD_SECRET` to preview and production deployments. Files in the Blob store are public, matching the collection's public read access.
